@@ -32,8 +32,8 @@
  function portrait(){
   const c=by('face'),g=c.getContext('2d'),[x,y,w]=hero==='peanut'?[-24,-107,47]:standing.box;
   g.clearRect(0,0,c.width,c.height);
-  const scale=Math.min(2.65,142/Math.min(w,56));
-  PkgActor.show(g,standing,hero==='peanut'?3:0,70-(x+w/2)*scale,1-y*scale,scale,1)
+  const scale=hero==='peanut'?2.12:Math.min(2.35,132/Math.min(w,56));
+  PkgActor.show(g,standing,hero==='peanut'?3:0,70-(x+w/2)*scale,6-y*scale,scale,1)
  }
  async function dress(id){
   if(!usable(id))throw Error('请先读取对应的本机资源');
@@ -51,10 +51,9 @@
  function resize(){
   const width=Math.max(1,window.innerWidth),height=Math.max(1,window.innerHeight),dpr=Math.min(2,devicePixelRatio||1);
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-  const size=width<height?Math.max(365,Math.min(670,width*1.08)):clamp(height*1.15,445,805);
-  const zoom=Math.max(width/(map?.w||4000),height/(map?.h||1800),width<height?width/size:height/size);
-  W=Math.round(width/zoom);H=Math.round(height/zoom);
+  [W,H]=Scene58.view(width,height,dpr,map);
   ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);camY=undefined;Quick.fit();
+  ctx.imageSmoothingQuality='low';
   // Changing orientation clears the canvas while dialogs pause the game loop.
   if(!loading&&map&&player&&standing?.images&&current())draw(st)
  }
@@ -125,8 +124,9 @@
  }
  function draw(t){
   const p=player,m=map;
-  const x=Math.round(clamp(p.x-W*.5,0,Math.max(0,m.w-W)));
-  const follow=clamp(p.y-H*.68,0,Math.max(0,m.h-H));
+  const [anchorX,anchorY]=Scene58.framing();
+  const x=Math.round(clamp(p.x-W*anchorX,0,Math.max(0,m.w-W)));
+  const follow=clamp(p.y-H*anchorY,0,Math.max(0,m.h-H));
   camY=camY===undefined?follow:camY+(follow-camY)*.16;
   const y=Math.round(camY);
   ctx.fillStyle='#172f3a';ctx.fillRect(0,0,W,H);
@@ -134,14 +134,14 @@
    const l=m.layers[j],art=images[j];
    const z=l.a?1:Math.max(1,W/l.w,H/l.h),lw=Math.round(l.w*z),lh=Math.round(l.h*z);
    const xx=Math.round((lw-W)*x/Math.max(1,m.w-W)),yy=Math.round((lh-H)*y/Math.max(1,m.h-H));
-   ctx.imageSmoothingEnabled=z!==1;
+   ctx.imageSmoothingEnabled=!Scene58.crisp(canvas.width/W*z)||!Scene58.crisp(canvas.height/H*z);
    ctx.drawImage(art,-xx,-yy,lw,lh);
    if(!l.a)continue;
    for(const g of m.portals||[]){
     if(g.x+128<x||g.x>x+W||g.y+g.h<y||g.y>y+H)continue;
     ctx.drawImage(gateImage,128*(Math.floor(t/g.dt)%15),g.sy,128,g.h,g.x-x,g.y-y,128,g.h)
    }
-   Field.draw(ctx,x,y,W,H,t,p);
+   const tags=Field.draw(ctx,x,y,W,H,t,p);
    const segment=attack?.seq?.find(a=>t-attack.begin<a[1]+a[2]&&t-attack.begin>=a[2]);
    const n=segment&&clips[segment[0]]?.images?segment[0]:attack?attack.n:p.climb?6:!p.floor?5:p.run?3:0;
    if(active!==n){active=n;animTime=t}
@@ -150,16 +150,20 @@
    if(n===5||n>=22)elapsed=Math.min(rec.total-1,elapsed);
    if(n===6&&!hold('climb')&&!hold('drop'))elapsed=0;
    if(n===0&&hero==='peanut')elapsed=t+599;
+   if(p.floor&&!p.climb)Scene58.shade(ctx,p.x-x,p.y-y,34);
    PkgActor.show(ctx,rec,PkgActor.frameAt(rec,elapsed),p.x-x,p.y-y,1,p.dir);
    Field.companion(ctx,p,n,t,elapsed,x,y);
-   nameplate(Math.round(p.x-x),Math.round(p.y-y));
+   const head=hero==='peanut'?-107:Math.min(-73,standing.box[1]);
+   Scene58.tags(ctx,tags,p,x,y,W,H,t,head);
+   Scene58.plaque(ctx,Math.round(p.x-x),Math.round(p.y-y),hero,nickname,head);
    if(attack?.move){
     ctx.save();ctx.textAlign='center';ctx.font='bold 14px "Microsoft YaHei",sans-serif';
     ctx.strokeStyle='#102334';ctx.lineWidth=3;ctx.fillStyle='#fff29d';
     ctx.strokeText(attack.move.name,p.x-x,p.y-y-124);ctx.fillText(attack.move.name,p.x-x,p.y-y-124);ctx.restore()
    }
   }
-  by('pin').style.left=100*p.x/m.w+'%';by('pin').style.top=100*p.y/m.h+'%'
+  by('pin').style.left=100*p.x/m.w+'%';by('pin').style.top=100*p.y/m.h+'%';
+  Scene58.refresh(m,p,t)
  }
  function tick(now){
   if(loading)return;
@@ -340,24 +344,6 @@
    tables.set(k,job);job.catch(()=>tables.delete(k))
   }
   return tables.get(k)
- }
- function nameplate(mx,my){
-  ctx.save();
-  ctx.textAlign='center';ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.strokeStyle='#122323';
-  const label=(name,x,y)=>{ctx.strokeText(name,x,y);ctx.fillText(name,x,y)};
-  ctx.font='bold 13px "Microsoft YaHei",sans-serif';
-  if(hero==='peanut'){
-   ctx.fillStyle='#ffedb6d4';ctx.fillRect(mx-37,my-144,74,19);
-   ctx.strokeStyle='#98561a';ctx.lineWidth=1;
-   ctx.setLineDash?.([2,2]);ctx.strokeRect(mx-37.5,my-144.5,75,19);ctx.setLineDash?.([]);
-   ctx.lineWidth=3;ctx.strokeStyle='#242123';ctx.fillStyle='#fff';label('盖世无双',mx,my-130)
-  }
-  ctx.fillStyle='#a2dfcd9e';ctx.fillRect(mx-59,my+14,118,19);
-  ctx.fillStyle='#1b3542';ctx.fillRect(mx-59,my+14,21,19);ctx.strokeStyle='#163944';ctx.lineWidth=1;
-  ctx.strokeRect(mx-59.5,my+14.5,118,19);
-  ctx.lineWidth=2.5;ctx.fillStyle='#ffdd73';label('蜀',mx-49,my+28);
-  ctx.fillStyle='#fff';ctx.strokeStyle='#0d1718';label(nickname,mx+7,my+28);
-  ctx.restore()
  }
  function spawn(id){
   return ({3:[2841,912],23:[1925,1090],24:[1950,900],2:[381,990],80:[4940,1000],1:[375,980],79:[375,980],8:[235,300],9:[237,350],25:[1247,1110],26:[699,410]})[id]
