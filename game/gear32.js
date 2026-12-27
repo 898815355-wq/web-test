@@ -216,7 +216,7 @@ window.Gear32=(()=>{
  }
  function inventory(s){
   const numbers=totals(s);
-  const profile='<div class="char32"><b>白白的花生</b><span>'+api.jobs[job()]+'　Lv.150</span><canvas width="196" height="223" aria-label="当前角色"></canvas>'+
+  const profile='<div class="char32"><b>白白的花生</b><span>'+api.jobs[job()]+'　Lv.<span id="gearLv59">'+(typeof Scene58!=='undefined'?Scene58.level():150)+'</span></span><canvas width="196" height="223" aria-label="当前角色"></canvas>'+
    '<div class="values32" title="150级装备已核实攻防合计">'+[1,2,3,4].map((id,i)=>'<div><em>'+['物攻','物防','术攻','术防'][i]+'</em>+'+(numbers[id]||0)+'</div>').join('')+'</div></div>';
   const worn=slots.map((a,i)=>{
    const pos=layout[i],z=s.dress[a],label=a+' · '+(z?z.name:'未穿戴');

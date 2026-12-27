@@ -7,13 +7,19 @@
 <link rel="stylesheet" href="gear32.css?v=41"><link rel="stylesheet" href="beast22.css?v=29">
 <link rel="stylesheet" href="train30.css?v=48"><link rel="stylesheet" href="home31.css?v=31">
 <link rel="stylesheet" href="arts53.css?v=59g-primary">
-<link rel="stylesheet" href="scene58.css?v=58">
+<link rel="stylesheet" href="scene58.css?v=59">
 </head>
 <body>
 <main id="world">
 <canvas id="scene" aria-label="游戏场景"></canvas>
 <section class="overlay" id="overlay" hidden>
-<button id="outfit" aria-label="角色外观" title="角色外观"><canvas id="face" width="140" height="140"></canvas><span>白白的花生</span><b class="crest58">蜀</b><i class="class58"><b>职业</b><em id="job58"></em></i><i class="book58"><b>奥义</b><em id="book58"></em></i></button>
+<button id="outfit" aria-label="角色外观" aria-describedby="identity59" aria-haspopup="dialog" title="角色外观">
+<canvas id="face" width="140" height="140"></canvas>
+<b id="level59" aria-label="等级"></b><span id="name59">白白的花生</span>
+<i class="life59" aria-label="生命"><i id="healthBar59"></i><em id="health59"></em></i>
+<i class="energy59" aria-label="体力"><i id="manaBar59"></i><em id="mana59"></em></i>
+<b class="nation59">蜀</b><b id="job59"></b><small id="identity59" hidden></small>
+</button>
 <button id="area" title="地图" aria-label="地图"><div id="mapImage"><img id="mini" alt=""><div id="landmarks58" aria-hidden="true"></div><i id="pin"></i></div><div id="caption58"><span id="mapName"></span><small id="coords58"></small></div></button>
 <button id="portal" hidden></button>
 <div id="tracking"><button data-view="quests" class="tab">任务</button><button id="follow"><b></b><span></span></button></div>
@@ -37,7 +43,19 @@
 <section id="loader"><div class="load58"><p id="loadingText">正在载入地图…</p><button id="retry" hidden>重试</button></div></section>
 </main>
 <dialog class="panel16" id="menu" aria-label="系统设置"><header><h2>系统设置</h2><button class="close" aria-label="关闭"></button></header><label class="setting">键盘设置<select id="keymode"><option value="client">端游快捷键</option><option value="move">WASD 移动</option></select></label>
-<div id="bgmSettings"></div><p class="muted" id="controls"></p><div class="row16"><button class="border" data-view="skills">设置快捷栏</button><button class="border" data-view="maps">地图</button></div></dialog><dialog class="panel16" id="role" aria-label="角色信息"><header><h2>角色信息</h2><button class="close" aria-label="关闭"></button></header><div class="role16"><canvas id="profileHead" width="140" height="140"></canvas><div id="wearing"></div></div><div class="row16"><button class="border" data-view="wardrobe"><img src="ui16/openavatarzonebtn.png" alt="">角色外观</button><button class="border" data-view="inventory">物品</button><button class="border" data-view="sets">套装</button><button class="border" data-view="equip">装备打造</button></div></dialog><dialog class="panel16" id="skillPanel" aria-label="技能"><header><h2>技能</h2><button class="close" aria-label="关闭"></button></header><nav class="row16"><span class="border" aria-pressed="true" id="normalSkills">基础技能</span><button class="border" data-view="heart">心法</button><button class="border" data-view="arts">奥义</button></nav><div id="skillPicker"></div></dialog>
+<div id="bgmSettings"></div><p class="muted" id="controls"></p><div class="row16"><button class="border" data-view="skills">设置快捷栏</button><button class="border" data-view="maps">地图</button></div></dialog><dialog class="panel16" id="role" aria-label="角色信息"><header><h2>角色信息</h2><button class="close" aria-label="关闭"></button></header><div class="role16"><canvas id="profileHead" width="140" height="140"></canvas><div id="wearing"></div></div><details id="vitals59">
+<summary><b id="profileLv59"></b><span>生命 <em id="profileHp59"></em></span><span>体力 <em id="profileMp59"></em></span><strong>调整</strong></summary>
+<form id="profile59" novalidate>
+<p>等级沿用原角色，生命和体力初值取自参考画面。调整仅影响显示，不改变战斗。</p>
+<div class="grid59">
+<label for="lvl59">等级</label><input id="lvl59" type="text" inputmode="numeric" autocomplete="off" maxlength="3" required><b></b><button type="button" id="restore59">恢复初值</button>
+<span></span><small>当前值</small><b></b><small>上限</small>
+<label for="hp59">生命</label><input id="hp59" aria-label="当前生命" inputmode="numeric" type="text" autocomplete="off" maxlength="7" required><b>/</b><input id="maxHp59" aria-label="生命上限" type="text" inputmode="numeric" autocomplete="off" maxlength="7" required>
+<label for="mp59">体力</label><input id="mp59" aria-label="当前体力" inputmode="numeric" type="text" autocomplete="off" maxlength="7" required><b>/</b><input id="maxMp59" aria-label="体力上限" type="text" inputmode="numeric" autocomplete="off" maxlength="7" required>
+</div>
+<p role="alert" id="alert59" hidden></p>
+<div class="apply59"><button class="border" type="button" id="cancel59">取消</button><button class="border" type="submit">保存</button></div>
+</form></details><div class="row16"><button class="border" data-view="wardrobe"><img src="ui16/openavatarzonebtn.png" alt="">角色外观</button><button class="border" data-view="inventory">物品</button><button class="border" data-view="sets">套装</button><button class="border" data-view="equip">装备打造</button></div></dialog><dialog class="panel16" id="skillPanel" aria-label="技能"><header><h2>技能</h2><button class="close" aria-label="关闭"></button></header><nav class="row16"><span class="border" aria-pressed="true" id="normalSkills">基础技能</span><button class="border" data-view="heart">心法</button><button class="border" data-view="arts">奥义</button></nav><div id="skillPicker"></div></dialog>
 <dialog id="maps"><header><h2>地图</h2><button class="close" aria-label="关闭"></button></header>
 <div id="places"></div><div id="placeInfo"></div><footer><button class="border" data-view="quests">任务</button></footer></dialog>
 <dialog id="wardrobe"><header><h2>角色外观</h2><button class="close" aria-label="关闭"></button></header>
@@ -49,5 +67,5 @@
 <div class="linkrow"><button data-view="peanut">恢复外观</button><button id="link">读取本机资源</button><input type="file" accept=".pkg" id="packs" multiple hidden><span id="tip" class="muted"></span></div>
 </dialog>
 <script src="roster.js"></script><script src="pkg-actor.js?v=58"></script><script src="parts.js"></script><script src="native-looks.js"></script>
-<script src="souls.js"></script><script src="skills.js"></script><script src="recast35.js?v=36"></script><script src="forge16.js?v=55"></script><script src="gear32.js?v=55"></script><script src="craft15.js?v=42"></script><script src="tasks15.js"></script><script src="talent15.js?v=59g-primary"></script><script src="spirits15.js?v=44"></script><script src="beast19.js?v=53"></script><script src="field.js?v=58"></script><script src="terrain.js"></script><script src="bgm16.js?v=16"></script><script src="moves16.js?v=16"></script><script src="combat16.js?v=33"></script><script src="scene58.js?v=58"></script><script src="game.js?v=58"></script>
+<script src="souls.js"></script><script src="skills.js"></script><script src="recast35.js?v=36"></script><script src="forge16.js?v=55"></script><script src="gear32.js?v=59"></script><script src="craft15.js?v=42"></script><script src="tasks15.js"></script><script src="talent15.js?v=59g-primary"></script><script src="spirits15.js?v=44"></script><script src="beast19.js?v=53"></script><script src="field.js?v=58"></script><script src="terrain.js"></script><script src="bgm16.js?v=16"></script><script src="moves16.js?v=16"></script><script src="combat16.js?v=33"></script><script src="scene58.js?v=59"></script><script src="game.js?v=58"></script>
 </body></html>

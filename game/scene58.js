@@ -8,6 +8,70 @@ const Scene58=(()=>{
  const small=()=>window.innerWidth<560;
  const text=(el,s)=>{if(el&&el.textContent!==s)el.textContent=s};
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ // Keep the inventory's original LV150. Bar defaults are a display sample from the supplied clip, not a growth formula.
+ // Store a display profile separately. An old save must never be rewritten on load.
+ const profileKey='sg.whitepeanut.vitals.v1';
+ const initial=Object.freeze({lvl:150,hp:10727,maxHp:10727,mp:930,maxMp:930});
+ const fields=Object.keys(initial);
+ function problem(v){
+  if(!v||fields.some(k=>!Number.isSafeInteger(v[k])||v[k]<0||v[k]>9999999))return '请填写完整的非负整数。';
+  if(v.lvl<1||v.lvl>999)return '等级请填写一到三位正整数。';
+  if(v.maxHp<1||v.maxMp<1)return '生命和体力上限必须大于 0。';
+  if(v.hp>v.maxHp)return '当前生命不能超过生命上限。';
+  if(v.mp>v.maxMp)return '当前体力不能超过体力上限。';
+  return ''
+ }
+ function stored(){
+  try{const v=JSON.parse(localStorage.getItem(profileKey));if(!problem(v))return v}catch{}
+  return initial
+ }
+ const prefs=by('vitals59'),form=by('profile59'),warning=by('alert59');
+ let stats=stored(),changedElsewhere=false;
+ function showProfile(){
+  const {lvl,hp,maxHp,mp,maxMp}=stats,h=hp+'/'+maxHp,m=mp+'/'+maxMp;
+  const values={level59:String(lvl),health59:h,mana59:m,profileLv59:'LV'+lvl,profileHp59:h,profileMp59:m};
+  for(const [k,val] of Object.entries(values))text(by(k),val);
+  by('health59').classList.toggle?.('tight59',h.length>13);
+  by('mana59').classList.toggle?.('tight59',m.length>13);
+  for(const [id,now,limit] of [['healthBar59',hp,maxHp],['manaBar59',mp,maxMp]]){
+   const el=by(id);
+   el.style.clipPath='inset(0 '+(100-100*now/limit)+'% 0 0)';
+  }
+  text(by('gearLv59'),String(lvl));
+  text(by('identity59'),by('name59').textContent+'，等级 '+lvl+'，生命 '+h+'，体力 '+m);
+ }
+ function alertProfile(msg){text(warning,msg);warning.hidden=!msg}
+ function fillProfile(v){
+  for(const name of fields)by(name+'59').value=String(v[name]);
+  alertProfile('')
+ }
+ prefs.addEventListener('toggle',()=>{
+  changedElsewhere=false;
+  if(prefs.open)fillProfile(stats)
+ });
+ by('role').addEventListener('close',()=>{prefs.open=false});
+ by('restore59').onclick=()=>fillProfile(initial);
+ by('cancel59').onclick=()=>{prefs.open=false};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(changedElsewhere){alertProfile('其他窗口已更新数值，请取消后重新打开。');return}
+  const v={};
+  for(const key of fields){
+   const el=by(key+'59'),val=el.value.trim();
+   if(!/^\d+$/.test(val)){alertProfile('请填写完整的非负整数。');el.focus();return}
+   v[key]=Number(val);
+  }
+  const msg=problem(v);if(msg){alertProfile(msg);return}
+  try{localStorage.setItem(profileKey,JSON.stringify(v))}
+  catch{alertProfile('当前浏览器无法保存，原数值已保留。');return}
+  stats=v;showProfile();prefs.open=false
+ };
+ window.addEventListener('storage',e=>{
+  if(e.key!==profileKey&&e.key!==null)return;
+  stats=stored();showProfile();
+  if(prefs.open){changedElsewhere=true;alertProfile('其他窗口已更新数值，请取消后重新打开。')}
+ });
+ showProfile();
  function view(w,h,d,m){
   viewWidth=w;viewHeight=h;
   const minZoom=m?Math.max(w/m.w,h/m.h):0;
@@ -31,9 +95,9 @@ const Scene58=(()=>{
   if(lastMap===m&&t<refreshAt)return;
   refreshAt=t+350;
   const role=Talent.active();
-  text(by('job58'),[role.job,role.style].filter(Boolean).join(' · '));
-  text(by('book58'),role.book||'未装备');
-  by('outfit').title=['角色外观',role.job,role.style,role.book].filter(Boolean).join(' · ');
+  text(by('job59'),role.job);
+  by('job59').classList.toggle?.('long59',role.job.length>2);
+  by('outfit').title=['角色外观','LV'+stats.lvl,role.job,role.style,role.book,'生命 '+stats.hp+'/'+stats.maxHp,'体力 '+stats.mp+'/'+stats.maxMp].filter(Boolean).join(' · ');
   const mark=Tasks.pin();
   const query=mark?.map===m.id?mark.name:'';
   if(lastMap===m&&lastQuery===query)return;
@@ -112,5 +176,5 @@ const Scene58=(()=>{
    }
   }
  }
- return {view,framing,refresh,shade,plaque,tags,crisp}
+ return {view,framing,refresh,shade,plaque,tags,crisp,level:()=>stats.lvl}
 })();

@@ -17,58 +17,94 @@
 #overlay button{touch-action:none}
 #overlay button:focus-visible{outline-color:#fff2b9}
 #overlay button:active{filter:brightness(1.18)}
-/* Portrait and two live ribbons. The simulation has no player HP or stamina. */
+/* The original 223 × 78 frame supplies the LV, 生命 and 体力 lettering.
+   Keep the portrait and the two wells in the same grid at every screen size. */
 #outfit{
- --face58:66px;--crest58:22px;--tag58:38px;--size58:14px;
- position:absolute;width:226px;height:67px;background:none;transform:none;
- filter:drop-shadow(0 2px 1px #1a0d06ac);text-align:center;isolation:isolate
+ --hud59:245px;--font59:14px;
+ position:absolute;isolation:isolate;width:var(--hud59);height:auto;aspect-ratio:223/78;
+ transform:none;background:none;filter:drop-shadow(0 2px 1px #130b07b0);
+ font:900 var(--font59)/1 var(--font58);text-align:center;white-space:nowrap;
+ text-shadow:var(--mist58);font-variant-numeric:tabular-nums
 }
 #outfit:before{
- content:"";position:absolute;top:0;left:calc(var(--face58) - 24px);right:0;bottom:0;
- background:linear-gradient(175deg,#22375b,#1685ac 30%,#081a28 32%,#090d0e 70%,#262a31) padding-box,var(--steel58) border-box;
- border:3px solid transparent;border-radius:3px 12px 14px 5px;
- box-shadow:inset 0 0 0 1px #14160d,0 0 0 1px #25170e;transform:skewX(-8deg)
-}
-#outfit:after{
- content:"";position:absolute;z-index:2;left:0;top:0;width:var(--face58);height:var(--face58);
- border-radius:50%;box-shadow:0 0 0 1px #291605,inset 0 -2px 0 1px #ceab61,inset 0 2px 0 1px #fff4b2,inset 0 0 0 4px #472815
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(hud4/Ply_Bg.png) center/100% 100% no-repeat
 }
 #outfit #face{
- position:absolute;inset:0;width:var(--face58);height:var(--face58);border-radius:50%;clip-path:circle(50%);
- background:radial-gradient(ellipse at 48% 66%,#b8f8ff,#3699ac 45%,#0a3c57 70%,#182435);z-index:1
+ top:-3%;left:-1.5%;height:80%;width:30%;clip-path:polygon(0 0,100% 0,100% 95%,86% 100%,13% 100%,0 85%);
+ filter:drop-shadow(1px 1px 1px #251407);z-index:1
 }
-#outfit span{
- position:absolute;left:calc(var(--face58) + 5px);top:1px;right:10px;
- height:30%;width:auto;font:900 var(--size58)/1.3 var(--font58);letter-spacing:1px;
- color:#fffef3;text-shadow:var(--mist58);display:grid;place-items:center
+#outfit :is(#name59,#level59,.nation59,#job59,.life59,.energy59){
+ position:absolute;display:grid;place-items:center;z-index:2
 }
-#outfit .crest58{
- position:absolute;z-index:3;left:calc(var(--face58) - var(--crest58));bottom:-1px;width:var(--crest58);height:var(--crest58);
- display:grid;place-items:center;color:var(--gold58);font-size:var(--size58);
- background:linear-gradient(#145b87,#152243) padding-box,var(--brass58) border-box;
- border:2px solid transparent;border-radius:40% 25%;box-shadow:0 0 0 1px #412305;text-shadow:var(--seal58);line-height:1
+#outfit #name59{
+ left:53.36%;width:43%;top:1%;height:24%;color:#fff;
+ font:900 var(--font59)/1 var(--font58);text-shadow:var(--mist58);letter-spacing:.4px
 }
-#outfit :is(.class58,.book58){
- position:absolute;top:33%;height:34%;left:calc(var(--face58) - 3px);right:4px;display:flex;align-items:stretch;
- font:900 var(--size58)/1 var(--font58);text-shadow:var(--seal58)
+#level59{
+ top:2.5%;left:41.3%;height:24%;color:#ffda51;
+ font:900 calc(var(--font59) + 2px)/1 Arial,sans-serif;letter-spacing:-.35px;text-shadow:var(--seal58)
 }
-#outfit .book58{top:68%;height:27%;right:9px;font-size:calc(var(--size58) - 1px)}
-#outfit i b{
- position:relative;z-index:1;display:grid;place-items:center;align-self:stretch;flex:none;
- width:var(--tag58);color:#ffed77;letter-spacing:1px;background:linear-gradient(#655f56,#433e37 52%,#27251f);
- box-shadow:0 -1px #c9c49c,0 1px #080707,2px 0 2px #241105;transform:skewX(-6deg);border-radius:6px
+#outfit :is(.life59,.energy59){font-style:normal;isolation:isolate}
+.life59{left:44.84%;top:30.77%;width:54.71%;height:32.05%}
+.energy59{left:44.4%;top:62.82%;width:44.84%;height:12.82%}
+#outfit i i{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#healthBar59{
+ background:
+  radial-gradient(ellipse 80% 62% at 20% -8%,#d9ff9a80 0 70%,transparent 75%),
+  linear-gradient(180deg,#0f3d0b 0%,#43780a91 8%,#e2ff8326 32%,transparent 62%,#162f0080 94%,#162706 100%),
+  linear-gradient(108deg,#278404,#60bf00 39%,#adfc00 83%);
+ -webkit-mask:url(hud4/Ply_Hp_Bar.png) center/100% 100% no-repeat;
+ mask:url(hud4/Ply_Hp_Bar.png) center/100% 100% no-repeat
 }
+#healthBar59:after{
+ content:"";position:absolute;inset:0;background:url(hud4/Ply_Hp_Bar.png) center/100% 100% no-repeat;
+ filter:grayscale(1) contrast(1.6);mix-blend-mode:screen;opacity:.52
+}
+#manaBar59{background:url(hud4/Ply_Mp_Bar.png) center/100% 100% no-repeat}
 #outfit em{
- flex:auto;min-width:0;align-content:center;display:block;
- padding:1px 6px;border-radius:0 6px 8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- color:#fdffe9;font-size:calc(var(--size58) - 1px);text-shadow:var(--mist58);font-style:normal;
- background:radial-gradient(ellipse at 68% 93%,#e4ff40a8,transparent 70%),linear-gradient(175deg,#8dd81a,#68bb00 28%,#a1df02 37%,#519500);
- box-shadow:inset 0 1px 1px #d2ff76,inset 0 -1px 1px #2e5f00,0 0 0 1px #1a201b
+ position:relative;color:#fff;font:700 calc(var(--font59) - 1px)/1 Arial,sans-serif;
+ text-shadow:1px 1px 1px #123418,-1px -1px 1px #0f3f12,1px -1px 1px #0f3913,-1px 1px 1px #21390d
 }
-#outfit .book58 em{
- background:linear-gradient(176deg,#2870bb,#0770b5 42%,#00b1df 49%,#1656a1);
- box-shadow:inset 0 1px #87e8ff,inset 0 -1px #203977
+#outfit .energy59 em{
+ position:absolute;inset:0;display:grid;place-content:center;font-size:calc(var(--font59) - 2px);
+ text-shadow:1px 1px 1px #052b4a,-1px -1px 1px #023358,1px -1px 1px #003054,-1px 1px 1px #002d41
 }
+#outfit :is(.nation59,#job59){
+ top:77.1%;height:19.2%;width:12.2%;border-radius:3px;
+ box-shadow:inset 0 1px #fffbb575,inset 0 -1px #0a190c,0 0 0 1px #171407;
+ font-size:calc(var(--font59) - 3px);color:#fffbd1;letter-spacing:0;text-shadow:0 1px 1px #031522,1px 0 #132926
+}
+#outfit .nation59{left:4.5%;background:linear-gradient(#80ce32,#48880b 48%,#1b5c07 56%,#67a90b)}
+#outfit #job59{left:17.05%;background:linear-gradient(#419fff,#1858ac 48%,#0e3698 56%,#1c67c5);width:12.4%}
+#outfit #job59.long59{left:12.8%;width:16.7%;letter-spacing:-.45px;font-size:calc(var(--font59) - 2.5px)}
+#outfit .nation59:has(+ #job59.long59){width:7.9%}
+#outfit .energy59 em.tight59{font-size:calc(var(--font59) - 3px);letter-spacing:-.15px}
+#outfit .life59 em.tight59{font-size:calc(var(--font59) - 2px);letter-spacing:-.1px}
+#outfit .life59 em,#outfit .energy59 em{font-variant-numeric:tabular-nums;-webkit-text-size-adjust:none;text-size-adjust:none}
+@media(prefers-reduced-motion:no-preference){#outfit i i{transition:clip-path .22s ease-out}}
+#vitals59{
+ margin:0 0 10px;color:#ffdfa0;font:700 13px/1.25 var(--font58);border:1px solid #31798e;
+ background:linear-gradient(#042534,#071b25);border-radius:5px
+}
+#vitals59 summary{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:8px;cursor:pointer;min-height:42px}
+#vitals59 summary::-webkit-details-marker{display:none}
+#vitals59 summary b{color:#fff882}
+#vitals59 summary span{white-space:nowrap}
+#vitals59 summary em{font:700 12px/1.2 Arial,sans-serif;color:#a5fb62}
+#vitals59 #profileMp59{color:#76deff}
+#vitals59 summary strong{color:#ffed9c;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+#vitals59[open] summary{border-bottom:1px solid #286577}
+#profile59{padding:10px}
+#profile59 p{font-weight:400;line-height:1.46;margin:0 0 8px;color:#c5e2e6}
+#profile59 .grid59{display:grid;gap:5px;align-items:center;grid-template-columns:2.3em minmax(0,1fr) .6em minmax(0,1fr);text-align:center}
+#profile59 input{border-radius:4px;border:1px solid #41778b;background:#04141f;width:100%;min-width:0;text-align:center;color:#fff8d5;height:36px;font:700 16px/1 Arial,sans-serif;padding:0 2px}
+#profile59 small{color:#acd2e5;font-size:12px}
+#restore59{color:#ffdd81;text-decoration:underline;min-height:36px}
+#profile59 #alert59{margin:8px 0 0;color:#ffb272}
+.apply59{display:flex;justify-content:center;gap:12px;margin-top:10px}
+#profile59 .border{min-width:82px;min-height:38px}
+#profile59 [type=submit]{background:var(--sun58);color:#401e00;text-shadow:0 1px #ffe4a0}
 /* Compact overview with quest and NPC marks in map coordinates. */
 #area{
  width:clamp(167px,17vw,212px);padding:2px;border:2px solid transparent;
@@ -100,7 +136,7 @@
 #landmarks58 .goal58{background:#65ff71;box-shadow:0 0 3px 2px #38ff58;z-index:2}
 #landmarks58 .goal58:before{background:#86ff89}
 #tracking{
- top:calc(var(--T) + 76px);gap:0;filter:drop-shadow(0 2px 2px #160d0a75);max-width:clamp(170px,27vw,284px)
+ top:calc(var(--T) + 93px);gap:0;filter:drop-shadow(0 2px 2px #160d0a75);max-width:clamp(170px,27vw,284px)
 }
 #tracking .tab{
  font:900 14px/1 var(--font58);width:29px;color:#fff8b2;text-shadow:var(--seal58);
@@ -117,8 +153,8 @@
 #follow b{color:#ffdc65}#follow span{color:#baffc0}
 #follow b:before{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);border:1px solid #fce98f;margin:0 6px 1px 2px;background:#ed8410}
 @media(max-width:720px),(max-height:532px){
- #outfit{width:194px;height:59px;--face58:58px;--size58:13px;--tag58:34px;--crest58:19px}
- #tracking{top:calc(var(--T) + 66px)}
+ #outfit{--hud59:223px;--font59:13px}
+ #tracking{top:calc(var(--T) + 85px)}
  #tracking #follow{padding:4px 9px;min-width:104px;font-size:13px}
  #follow span{font-size:12px}
  #area{width:clamp(120px,36vw,162px)}
@@ -128,6 +164,7 @@
 }
 @media(max-width:480px){
  :root{--L:max(7px,env(safe-area-inset-left));--R:max(7px,env(safe-area-inset-right))}
+ #outfit{--hud59:min(223px,66vw - var(--L) - var(--R) - 6px)}
  #tracking{max-width:45vw}
  #tracking #follow{min-width:0;width:100%}
  #caption58:has(#mapName){letter-spacing:0}
@@ -136,8 +173,8 @@
  #area.long58 #coords58{display:none}
 }
 @media(max-width:354px),(max-height:410px){
- #outfit{width:178px;height:54px;--face58:53px;--size58:12px;--tag58:32px;--crest58:18px}
- #tracking{top:calc(var(--T) + 61px)}
+ #outfit{--hud59:min(197px,66vw - var(--L) - var(--R) - 6px);--font59:12.5px}
+ #tracking{top:calc(var(--T) + 74px)}
  #mini{max-height:38px}
  #caption58{min-height:17px}
  #tracking .tab{font-size:12px;width:24px}
