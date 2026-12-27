@@ -187,63 +187,109 @@
  @keyframes pin58{0%,14%{transform:scale(.55);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
 }
 
-/* The original button illustrations stay at their own pixel size.
-   Captions are real text so they stay legible at phone and desktop zoom. */
-#tools{right:max(3px,env(safe-area-inset-right));align-items:flex-end;filter:drop-shadow(0 2px 2px #140f07a6)}
+/* Keep the continuous, translucent game strip behind all nine buttons.
+   Opacity belongs to the native backdrop, never to an icon or its label. */
+#tools{
+ --tile60:var(--cell-h,39px);--rail60:calc(var(--tile60) * var(--rail-n,9));--wide60:52px;
+ --print60:13px;--inset60:3px;--art60:1.14;--shift60:0px;
+ right:max(2px,env(safe-area-inset-right));align-items:flex-end;filter:none;
+ height:var(--rail60);isolation:isolate
+}
 #rail{
- border-radius:6px 3px 4px 4px;isolation:isolate;
- box-shadow:0 0 0 1px #261703,0 0 0 2px #d9b96a,inset 0 1px #fbdd75,inset 0 -1px #c3974e;
- background:linear-gradient(90deg,#150d08c7,#121310dc 38%,#180f07de 91%,#2b2414)
+ grid-template-rows:repeat(var(--rail-n,9),var(--tile60));
+ background:url(ui16/black.png) top right/100% 100% no-repeat;border-radius:5px
 }
 #rail button{
- position:relative;width:clamp(49px,var(--cell-w),55px);overflow:hidden;
- border-bottom:1px solid #0d0a06c2;
- box-shadow:inset 0 1px #f0d59230,inset 1px 0 #f7e3ac38,inset -1px 0 #d4b76750;
- background:linear-gradient(172deg,#eadd9b15 12%,#5954470a 52%,#0f090610 53%);
- border-radius:3px;display:block
+ display:block;position:relative;width:var(--wide60);height:100%;overflow:hidden;
+ border:0;border-radius:3px;background:none;outline-offset:-2px
 }
 #rail button img,#rail #equipBtn img{
- display:block;position:absolute;top:50%;left:1px;width:45px;height:30px;
- transform:translateY(-50%);clip-path:ellipse(10.5px 10.9px at 12px 15px);object-fit:fill;
- visibility:visible;image-rendering:auto
+ display:block;position:absolute;top:50%;left:var(--shift60);width:45px;height:30px;
+ transform-origin:12px 15px;transform:translateY(-50%) scale(var(--art60));object-fit:fill;
+ visibility:visible;image-rendering:pixelated;filter:brightness(1.14) saturate(1.04)
 }
-#rail #equipBtn img{width:41px;height:35px;clip-path:ellipse(10px 12px at 12px 17px)}
+/* Each native sprite includes an old frame and a baked-in label. Follow its
+   illustrated contour in native pixels, including the corners of the book and bag. */
+#rail #roleBtn img{clip-path:polygon(4px 8px,8px 5px,17px 5px,21px 6px,24px 11px,20px 13px,19px 19px,18px 23px,14px 25px,9px 24px,5px 22px,4px 14px)}
+#rail #inventory img{clip-path:polygon(5px 6px,18px 5px,21px 7px,18px 12px,20px 14px,21px 22px,18px 24px,10px 24px,6px 23px,4px 18px)}
+#rail #skillBtn img{clip-path:polygon(8px 4px,17px 4px,18px 8px,21px 8px,22px 11px,20px 14px,20px 21px,16px 24px,8px 24px,3px 20px,3px 10px)}
+#rail #taskBtn img{clip-path:polygon(4px 11px,13px 4px,17px 4px,24px 9px,21px 15px,22px 23px,12px 25px,6px 23px,6px 17px,4px 15px)}
+#rail #menuBtn img{clip-path:polygon(5px 7px,12px 4px,19px 6px,22px 9px,20px 13px,20px 24px,10px 24px,5px 21px,4px 14px)}
+#rail #ghostBtn img{clip-path:polygon(5px 12px,5px 8px,10px 4px,12px 9px,17px 9px,21px 5px,23px 9px,20px 13px,20px 23px,15px 25px,8px 24px,6px 21px)}
+#rail #beastBtn img{
+ width:44px;height:28px;clip-path:polygon(5px 10px,8px 9px,9px 5px,18px 5px,20px 9px,23px 11px,20px 15px,21px 21px,17px 23px,9px 23px,6px 20px,7px 16px,4px 14px)
+}
+#rail #composeBtn img{clip-path:polygon(5px 10px,10px 5px,16px 5px,22px 10px,21px 21px,16px 24px,10px 24px,5px 19px)}
+/* Retain the full blue crest, placing the live label over its old caption. */
+#rail #equipBtn img{
+ --art60:1;width:min(100%,calc(var(--tile60) * 1.46));height:auto;left:47%;
+ transform:translate(-50%,-50%);filter:none;clip-path:polygon(0 0,68% 0,68% 42%,44% 42%,44% 74%,57% 78%,57% 100%,0 100%)
+}
+#rail #equipBtn:active img{transform:translate(calc(-50% + 1px),calc(-50% + 1px))}
+/* Key cap above the amber name. Use a hard edge so the lettering is
+   legible over both the bright sky and the shaded side of a building. */
 #rail button:before,#rail button:after{
- display:block;position:absolute;visibility:visible;right:2px;left:auto;bottom:49%;
- content:attr(aria-keyshortcuts);height:auto;width:auto;font:700 10px/1 Arial,sans-serif;
- text-shadow:var(--mist58);color:#fffcf3;background:none;letter-spacing:0
+ display:block;position:absolute;visibility:visible;right:var(--inset60);left:auto;
+ bottom:calc(50% + 1px);height:auto;width:auto;background:none;
+ content:attr(aria-keyshortcuts);font:700 10px/1 Arial,sans-serif;letter-spacing:0;
+ color:#deddd6;text-shadow:1px 1px #171210,0 -1px #171210,-1px 0 #171210
 }
 #rail button:after{
- content:attr(data-caption);bottom:calc(50% - 13px);
- font:1000 13px/1 var(--font58);color:#ffce59;text-shadow:var(--seal58)
+ content:attr(data-caption);bottom:calc(50% - 11px);
+ font:900 var(--print60)/1 var(--font58);letter-spacing:-.5px;color:#ffcb57;
+ text-shadow:0 -1px #442000,-1px 0 #442000,1px 0 #321500,0 1px #a25308,-1px 2px #201003,1px 2px #170c00
 }
-#rail #equipBtn:after{bottom:calc(50% - 6px)}
-#rail button:is(:active,:focus-visible) img{visibility:visible}
-#rail button:is(:active,:focus-visible){background:linear-gradient(0deg,#56300b,#9b6708 57%,#68400a);box-shadow:inset 0 0 0 1px #ffe982}
+#rail #equipBtn:after{bottom:calc(50% - 10px)}
+#rail button:is(:active,:focus-visible,:hover) img{visibility:visible}
+/* One fold target with the two blue glyphs seen beneath the strip. */
 #fold,#fold[aria-expanded=false]{
- width:30px;height:39px;align-self:flex-end;border-radius:12px 2px 2px 12px;
- background-color:#00263dd9;box-shadow:var(--rim58);border-color:#ffe285
+ position:absolute;right:100%;bottom:0;width:43px;height:clamp(32px,var(--tile60),44px);
+ border:0;border-radius:4px;outline-offset:-2px;box-shadow:none;
+ background:transparent url(ui16/left_btn.png) left 1px center/21px 16px no-repeat
 }
-#fold[aria-expanded=false]{width:37px;height:48px;align-self:center}
+#fold:before,#fold:after{position:absolute;right:2px;top:50%;width:18px;height:18px;box-sizing:border-box}
+#fold:before{
+ content:"";transform:translateY(-50%);border-radius:4px;
+ background:linear-gradient(#b6fbff,#21b1cd 18%,#096080 48%,#073f5a 52%,#188aa4 94%,#7acdd6);
+ border:1px solid #0d2535;box-shadow:0 1px 1px #1314219c,inset 0 0 0 1px #84eafd94
+}
+#fold:after{
+ content:"";transform:translateY(-50%);background:linear-gradient(#f5ffff,#a1fbff);
+ clip-path:path("M2 4H12V2L16 5.5 12 9V7H2Z M16 11H6V9L2 12.5 6 16V14H16Z")
+}
+#fold[aria-expanded=false]{right:0;background:#00162175 url(ui16/right_btn.png) left 1px center/21px 16px no-repeat}
+#fold[aria-expanded=true]:active{background-image:url(ui16/left_btn-1.png)}
+#fold[aria-expanded=false]:active{background-image:url(ui16/right_btn-1.png)}
 @media(hover:hover){
- #rail button:hover img{visibility:visible}
- #rail button:hover{background:linear-gradient(180deg,#5ea9aa78,#0e607b9c 56%,#0d3947d6);box-shadow:inset 0 0 0 1px #fff4ac}
- #rail button:hover:after{color:#ffed8c}
- #chat:hover,#tracking button:hover,#hot button:hover{filter:brightness(1.27)}
+ #rail button:hover{background:linear-gradient(90deg,#ffd5591c,#93620b4a);box-shadow:inset 0 0 0 1px #ffdc74d9}
+ #rail button:hover:after{color:#fff59f}
+ #fold:hover,#chat:hover,#tracking button:hover,#hot button:hover{filter:brightness(1.27)}
 }
-@media(max-width:560px),(max-height:555px){
- #rail button{width:51px}
- #rail button:after{right:2px}
- #fold{width:29px}
+#rail button:is(:active,:focus-visible),#fold:is(:active,:focus-visible){
+ background-color:#79481389;box-shadow:inset 0 0 0 1px #fff6ad,inset 0 0 6px #f0af289e
 }
-@media(hover:none),(max-width:560px),(max-height:410px){
- #rail button:before{display:none}
- #rail button:after{bottom:calc(50% - 6px)}
+#rail button:active img{transform:translate(1px,calc(-50% + 1px)) scale(var(--art60))}
+#rail button:active:after{color:#fff7ba;transform:translateY(1px)}
+/* Desktop artwork uses a 45 px column and 29 px pitch. The mobile
+   hit targets use the space fit() leaves between the map and jump. */
+@media(min-width:760px) and (min-height:590px) and (hover:hover) and (pointer:fine){
+ #tools{
+  --tile60:min(var(--cell-h,39px),29px);--wide60:45px;--inset60:2px;
+  --print60:12px;--shift60:-2px;--art60:1.09;
+  top:clamp(var(--rail-top),calc(54% - var(--rail60) / 2),calc(100% - var(--rail60) - var(--B) - 130px))
+ }
+ #rail button:before{right:4px;font-size:9px}
+ #fold,#fold[aria-expanded=false]{right:0;bottom:-23px;height:22px;width:var(--wide60)}
 }
 @media(max-width:354px){
- #rail button{width:48px}
- #rail button:after{font-size:12px}
- #rail button img,#rail #equipBtn img{left:0}
+ #tools{--wide60:48px;--print60:12px;--inset60:2px;--shift60:-1px}
+}
+@media(max-width:759px) and (min-height:780px) and (orientation:portrait){
+ #fold,#fold[aria-expanded=false]{right:0;bottom:-41px;width:var(--wide60);height:40px}
+}
+/* When two columns are needed the spare lower slot holds the arrows. */
+@container style(--rail-n: 5) or style(--rail-n: 2){
+ #fold[aria-expanded=true]{right:0;width:var(--wide60);height:var(--tile60)}
 }
 /* One centered eight-key bar, with the key cap beneath each icon. */
 #hot{
