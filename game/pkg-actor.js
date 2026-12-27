@@ -77,7 +77,10 @@ const PkgActor=(()=>{
   return 0
  }
  function show(ctx,r,index,x,y,scale,dir=1){
-  ctx.save();ctx.imageSmoothingEnabled=scale<1;
+  ctx.save();
+  // Match map sampling at fractional sizes. Keep integer magnification pixel aligned.
+  const matrix=ctx.getTransform?.(),sx=scale*(matrix?.a||1),sy=scale*(matrix?.d||1);
+  ctx.imageSmoothingEnabled=scale<1||Math.abs(sx-Math.round(sx))>.004||Math.abs(sy-Math.round(sy))>.004;
   ctx.translate(Math.round(x),Math.round(y));ctx.scale(scale*dir,scale);
   for(const [im,dx,dy] of r.frames[index][1])ctx.drawImage(r.images[im],dx,dy);
   ctx.restore()

@@ -7,33 +7,34 @@
 <link rel="stylesheet" href="gear32.css?v=41"><link rel="stylesheet" href="beast22.css?v=29">
 <link rel="stylesheet" href="train30.css?v=48"><link rel="stylesheet" href="home31.css?v=31">
 <link rel="stylesheet" href="arts53.css?v=59g-primary">
+<link rel="stylesheet" href="scene58.css?v=58">
 </head>
 <body>
 <main id="world">
 <canvas id="scene" aria-label="游戏场景"></canvas>
 <section class="overlay" id="overlay" hidden>
-<button id="outfit" aria-label="角色外观" title="角色外观"><canvas id="face" width="140" height="140"></canvas><span>白白的花生</span></button>
-<button id="area" title="地图" aria-label="地图"><span id="mapName"></span><div id="mapImage"><img id="mini" alt=""><i id="pin"></i></div></button>
+<button id="outfit" aria-label="角色外观" title="角色外观"><canvas id="face" width="140" height="140"></canvas><span>白白的花生</span><b class="crest58">蜀</b><i class="class58"><b>职业</b><em id="job58"></em></i><i class="book58"><b>奥义</b><em id="book58"></em></i></button>
+<button id="area" title="地图" aria-label="地图"><div id="mapImage"><img id="mini" alt=""><div id="landmarks58" aria-hidden="true"></div><i id="pin"></i></div><div id="caption58"><span id="mapName"></span><small id="coords58"></small></div></button>
 <button id="portal" hidden></button>
 <div id="tracking"><button data-view="quests" class="tab">任务</button><button id="follow"><b></b><span></span></button></div>
 <button id="chat" hidden></button>
 <nav id="tools" aria-label="功能栏"><button id="fold" aria-controls="rail" aria-label="收起功能栏" aria-expanded="true"></button><div id="rail">
-<button id="roleBtn" data-view="role" title="状态 F1" aria-label="状态" aria-keyshortcuts="F1" style="--on:url(ui16/status-1.png)"><img src="ui16/status.png" alt="状态"></button>
-<button id="inventory" data-view="inventory" title="物品 F2" aria-label="物品" aria-keyshortcuts="F2" style="--on:url(ui16/item-1.png)"><img src="ui16/item.png" alt="物品"></button>
-<button id="skillBtn" data-view="skills" title="技能 F3" aria-label="技能" aria-keyshortcuts="F3" style="--on:url(ui16/skill-1.png)"><img src="ui16/skill.png" alt="技能"></button>
-<button id="taskBtn" data-view="quests" title="任务 F5" aria-label="任务" aria-keyshortcuts="F5" style="--on:url(ui16/target-1.png)"><img src="ui16/target.png" alt="任务"></button>
-<button id="menuBtn" data-view="menu" title="系统 F7" aria-label="系统" aria-keyshortcuts="F7" style="--on:url(ui16/system-1.png)"><img src="ui16/system.png" alt="系统"></button>
-<button id="ghostBtn" data-view="ghost" title="元神 F10" aria-label="元神" aria-keyshortcuts="F10" style="--on:url(ui16/ghost-1.png)"><img src="ui16/ghost.png" alt="元神"></button>
-<button id="beastBtn" data-view="beast" title="灵兽 B" aria-label="灵兽" aria-keyshortcuts="B" style="--on:url(ui16/beastbtn-1.png)"><img src="ui16/beastbtn.png" alt="灵兽"></button>
-<button id="composeBtn" data-view="mix" title="合成 K" aria-label="合成" aria-keyshortcuts="K" style="--on:url(ui16/compose-1.png)"><img src="ui16/compose.png" alt="合成"></button>
-<button id="equipBtn" data-view="equip" title="装备打造 " aria-label="装备打造" style="--on:url(ui16/1_equip_tip-1.png)"><img src="ui16/1_equip_tip.png" alt="装备打造"></button>
+<button id="roleBtn" data-view="role" title="状态 F1" aria-label="状态" data-caption="状态" aria-keyshortcuts="F1" style="--on:url(ui16/status-1.png)"><img src="ui16/status.png" alt="状态"></button>
+<button id="inventory" data-view="inventory" title="物品 F2" aria-label="物品" data-caption="物品" aria-keyshortcuts="F2" style="--on:url(ui16/item-1.png)"><img src="ui16/item.png" alt="物品"></button>
+<button id="skillBtn" data-view="skills" title="技能 F3" aria-label="技能" data-caption="技能" aria-keyshortcuts="F3" style="--on:url(ui16/skill-1.png)"><img src="ui16/skill.png" alt="技能"></button>
+<button id="taskBtn" data-view="quests" title="任务 F5" aria-label="任务" data-caption="任务" aria-keyshortcuts="F5" style="--on:url(ui16/target-1.png)"><img src="ui16/target.png" alt="任务"></button>
+<button id="menuBtn" data-view="menu" title="系统 F7" aria-label="系统" data-caption="系统" aria-keyshortcuts="F7" style="--on:url(ui16/system-1.png)"><img src="ui16/system.png" alt="系统"></button>
+<button id="ghostBtn" data-view="ghost" title="元神 F10" aria-label="元神" data-caption="元神" aria-keyshortcuts="F10" style="--on:url(ui16/ghost-1.png)"><img src="ui16/ghost.png" alt="元神"></button>
+<button id="beastBtn" data-view="beast" title="灵兽 B" aria-label="灵兽" data-caption="灵兽" aria-keyshortcuts="B" style="--on:url(ui16/beastbtn-1.png)"><img src="ui16/beastbtn.png" alt="灵兽"></button>
+<button id="composeBtn" data-view="mix" title="合成 K" aria-label="合成" data-caption="合成" aria-keyshortcuts="K" style="--on:url(ui16/compose-1.png)"><img src="ui16/compose.png" alt="合成"></button>
+<button id="equipBtn" data-view="equip" title="装备打造 " aria-label="装备打造" data-caption="装备" style="--on:url(ui16/1_equip_tip-1.png)"><img src="ui16/1_equip_tip.png" alt="装备打造"></button>
 </div></nav>
 <nav id="hot" aria-label="快捷栏"><div id="quickSlots"></div><div class="turn"><button id="pageUp" aria-label="上一排"></button><output id="rowNo" aria-label="当前快捷栏">1</output><button id="pageDown" aria-label="下一排"></button></div></nav>
 <div id="move"><button class="round" id="climb" aria-label="向上攀爬" hidden></button><button class="round" id="drop" aria-label="向下" hidden></button><button class="round" id="left" aria-label="向左"></button><button class="round" id="right" aria-label="向右"></button></div>
 <div id="actions"><button class="round" id="jump" aria-label="跳跃">跳跃</button><button class="round" id="attack">攻击</button></div>
 </section>
 <output id="toast" hidden role="status"></output>
-<section id="loader"><p id="loadingText">正在载入地图…</p><button id="retry" hidden>重试</button></section>
+<section id="loader"><div class="load58"><p id="loadingText">正在载入地图…</p><button id="retry" hidden>重试</button></div></section>
 </main>
 <dialog class="panel16" id="menu" aria-label="系统设置"><header><h2>系统设置</h2><button class="close" aria-label="关闭"></button></header><label class="setting">键盘设置<select id="keymode"><option value="client">端游快捷键</option><option value="move">WASD 移动</option></select></label>
 <div id="bgmSettings"></div><p class="muted" id="controls"></p><div class="row16"><button class="border" data-view="skills">设置快捷栏</button><button class="border" data-view="maps">地图</button></div></dialog><dialog class="panel16" id="role" aria-label="角色信息"><header><h2>角色信息</h2><button class="close" aria-label="关闭"></button></header><div class="role16"><canvas id="profileHead" width="140" height="140"></canvas><div id="wearing"></div></div><div class="row16"><button class="border" data-view="wardrobe"><img src="ui16/openavatarzonebtn.png" alt="">角色外观</button><button class="border" data-view="inventory">物品</button><button class="border" data-view="sets">套装</button><button class="border" data-view="equip">装备打造</button></div></dialog><dialog class="panel16" id="skillPanel" aria-label="技能"><header><h2>技能</h2><button class="close" aria-label="关闭"></button></header><nav class="row16"><span class="border" aria-pressed="true" id="normalSkills">基础技能</span><button class="border" data-view="heart">心法</button><button class="border" data-view="arts">奥义</button></nav><div id="skillPicker"></div></dialog>
@@ -47,6 +48,6 @@
 <div id="pages"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div>
 <div class="linkrow"><button data-view="peanut">恢复外观</button><button id="link">读取本机资源</button><input type="file" accept=".pkg" id="packs" multiple hidden><span id="tip" class="muted"></span></div>
 </dialog>
-<script src="roster.js"></script><script src="pkg-actor.js?v=16"></script><script src="parts.js"></script><script src="native-looks.js"></script>
-<script src="souls.js"></script><script src="skills.js"></script><script src="recast35.js?v=36"></script><script src="forge16.js?v=55"></script><script src="gear32.js?v=55"></script><script src="craft15.js?v=42"></script><script src="tasks15.js"></script><script src="talent15.js?v=59g-primary"></script><script src="spirits15.js?v=44"></script><script src="beast19.js?v=53"></script><script src="field.js?v=35"></script><script src="terrain.js"></script><script src="bgm16.js?v=16"></script><script src="moves16.js?v=16"></script><script src="combat16.js?v=33"></script><script src="game.js?v=35"></script>
+<script src="roster.js"></script><script src="pkg-actor.js?v=58"></script><script src="parts.js"></script><script src="native-looks.js"></script>
+<script src="souls.js"></script><script src="skills.js"></script><script src="recast35.js?v=36"></script><script src="forge16.js?v=55"></script><script src="gear32.js?v=55"></script><script src="craft15.js?v=42"></script><script src="tasks15.js"></script><script src="talent15.js?v=59g-primary"></script><script src="spirits15.js?v=44"></script><script src="beast19.js?v=53"></script><script src="field.js?v=58"></script><script src="terrain.js"></script><script src="bgm16.js?v=16"></script><script src="moves16.js?v=16"></script><script src="combat16.js?v=33"></script><script src="scene58.js?v=58"></script><script src="game.js?v=58"></script>
 </body></html>

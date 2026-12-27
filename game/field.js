@@ -128,6 +128,7 @@ const Field=(()=>{
   partner.dir=p.dir
  }
  function draw(ctx,x,y,w,h,t,p){
+  const tags=[];
   view={x,y,w,h};ctx.save();
   if(p.guard35?.until>t)text(ctx,p.guard35.text,Math.round(p.x-x),Math.round(p.y-y)-146,'#95faff',14);
   for(const u of mobs){
@@ -142,19 +143,20 @@ const Field=(()=>{
      elapsed-=duration
     }
    }
+   if(u.hit==null)Scene58.shade(ctx,sx,sy,28);
    const r=show(ctx,u.model,a,elapsed,sx,sy,u.dir,u.hit!=null);
-   if(r&&u.hit==null)text(ctx,u.spec.name,sx,sy+Math.min(r.box[1],-45)-6,focus===u?'#ffe46a':'#ffe1bd',13);
+   if(r&&u.hit==null)tags.push({name:u.spec.name,sx,sy:sy+Math.min(r.box[1],-45)-6,focus:focus===u});
    window.Beast19?.drawFight?.(ctx,u,sx,sy,t)
   }
   for(const u of cast){
    const sx=Math.round(u.x-x),sy=Math.round(u.y-y);
    if(sx<-120||sx>w+120||sy<0||sy>h+160)continue;
+   Scene58.shade(ctx,sx,sy,34);
    const r=show(ctx,u.model,0,t,sx,sy,p.x>u.x?1:-1);
    const top=sy+(r?.box[1]||-96),mark=Tasks.mark(here.id,u.name);
-   text(ctx,u.name,sx,top-8,'#94ff9d',15);
-   if(mark)text(ctx,mark,sx,top-28+Math.round(Math.sin(t/310)*2),mark==='?'?'#99f3ff':'#ffdf47',24)
+   tags.push({name:u.name,sx,sy:top-8,mark,npc:true})
   }
-  ctx.restore()
+  ctx.restore();return tags
  }
  function companion(ctx,p,n,t,elapsed,x,y){
   const a=sheets.get(buddy).includes(n)?n:0;
