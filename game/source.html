@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092537"><title>QQ三国 · 客户端资料</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--gold:#ffe1a1;--muted:#a4c9cd;--mint:#93ecce;--ink:#eff7f1;--line:#315c66;--dark:#081f2c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(130% 800px at 60% 0,#174858,#071b28 75%);background-attachment:fixed;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1140px,94%);margin:auto;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+header,nav,.line,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:20px 0 14px}h1,h2,h3,p{margin:0}h1,h2{font-family:STKaiti,KaiTi,"Songti SC",serif;color:var(--gold);letter-spacing:.05em}h1{font-size:1.65rem}h2{font-size:1.4rem}h3{font-size:1.05rem;color:var(--mint)}a{text-decoration:none;color:inherit}
+button,.btn,select,input{font:inherit;font-size:.93rem;color:inherit;cursor:pointer;background:linear-gradient(#1f5061,#13384a);border:1px solid #427885;border-radius:7px;padding:8px 14px;min-height:42px}
+button:hover,a:hover,select:hover{color:#fff8dc;border-color:#e2bd78}button[aria-pressed=true],.btn,nav a.on{background:linear-gradient(#ffedbd,#e1b76b);color:#472708;border-color:#ffe1a0;text-shadow:0 1px #fff4db66;font-weight:700}
+button:disabled{opacity:.4;cursor:default}input,select{background:#092531}input{flex:1 1 200px;min-width:0;cursor:text}select{max-width:100%;appearance:none;padding-right:34px;background:#092531 url("data:image/svg+xml,%3Csvg width='14' height='9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23ffda8f' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}nav{gap:3px;padding:4px;background:#071e2b;border:1px solid var(--line);border-radius:10px}
+nav a{padding:9px 13px;border-radius:6px;color:#c6e7e9;flex:auto;text-align:center;white-space:nowrap}
+small,footer,.muted{font-size:.88rem;color:var(--muted)}.accent{color:var(--gold)}.row{margin:16px 0 12px}.headerlinks{gap:18px;font-size:.94rem}
+.board{border:1px solid var(--line);border-radius:12px;background:linear-gradient(105deg,#0f3141,#0a2535);box-shadow:0 12px 24px #00141f40;overflow:hidden}
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,1fr);gap:18px;align-items:start}
+.stage{position:relative;background:radial-gradient(ellipse at center,#2c7177 0,#143b50 70%);isolation:isolate;overflow:hidden;border-bottom:1px solid #42636e}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#09263752,#09263799),url("./skybg.webp") center/cover;opacity:.65}
+#screen{display:block;width:100%;height:clamp(220px,43vh,390px)}.stage span{position:absolute;left:12px;top:12px;padding:3px 10px;background:#041724ca;color:var(--gold);border:1px solid #c39a5d80;border-radius:5px;font-size:.9rem}
+.controls{padding:15px;display:grid;gap:12px}.controls .line{gap:7px}.controls .line select{flex:1;min-width:90px}.controls .line button{padding:6px 11px}
+#status{display:block;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+#picks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.thumb{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:7px 2px 6px;min-width:0;font-variant-numeric:tabular-nums;background:linear-gradient(#134153,#0a2736);border-color:#356272}.thumb canvas{width:100%;max-width:104px;height:96px;display:block}.thumb[aria-pressed=true]{background:linear-gradient(#34707b,#164653);border-color:#efc072;color:#ffe5a1;box-shadow:inset 0 0 0 1px #e6bd7f;text-shadow:none}.thumb span{font-size:.89rem}
+#choices>.line{margin-bottom:12px}#choices .line button{flex:auto;padding:6px 8px}.notes{padding:16px 20px;margin:14px 0}.notes p{margin:9px 0;line-height:1.85}.notes b{color:var(--gold);margin-right:10px;font-size:.87rem;font-variant-numeric:tabular-nums}.notes strong{color:var(--mint)}
+#searchbar{margin:12px 0}#results{margin-top:12px}details{border-top:1px solid #315665}details:first-child{border:0}summary{list-style:none;padding:12px 18px;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;cursor:pointer;align-items:center}summary::-webkit-details-marker{display:none}details[open] summary,summary:hover{background:#184354}summary span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}summary span:last-child{color:var(--gold);font-size:.9rem;text-align:right}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:15px/1.7 Consolas,monospace;margin:0;padding:12px 18px;color:#b1efdc;background:#051c29}.file{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;margin-top:10px;letter-spacing:.02em}
+#images{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.icon{display:grid;justify-items:center;align-items:center;grid-template-rows:70px auto;gap:4px;padding:8px 4px;min-width:0;font-size:.87rem}.icon img{max-width:100%;max-height:70px}.icon span{overflow-wrap:anywhere}dialog{margin:auto;padding:20px;background:#0b2a39;color:white;width:min(92%,480px);border:1px solid #60959b;border-radius:12px}dialog::backdrop{background:#020e16c7}.frames{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;padding:30px 0}.frames img{max-width:100%}footer{padding:18px 0 6px;margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:800px){.split{grid-template-columns:1fr;gap:12px}#screen{height:clamp(185px,32vh,300px)}.thumb canvas{height:80px}.controls{padding:12px;gap:9px}#picks{gap:5px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav a{padding:8px 1px;font-size:.94rem}.line{gap:6px}button,.btn,select{padding:7px 10px}header{padding:10px 0}h1{font-size:1.3rem}.headerlinks{gap:12px;font-size:.87rem}summary{padding:12px 9px;grid-template-columns:46px minmax(0,1fr) auto;gap:4px}summary span:last-child{max-width:124px;font-size:.83rem}.row{margin:12px 0 9px}.notes{padding:12px}#images{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb span{font-size:.84rem}}
+#partFile{display:none}.partsbar{margin-bottom:14px}.partsbar input{min-width:96px;flex:1}.localbar{margin-top:15px}.localbar label{cursor:pointer}
+#partCount{font-variant-numeric:tabular-nums}#choices .thumb span{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:800px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.partsbar select{padding-left:10px;padding-right:25px;background-position:right 6px center}.partsbar input{padding:7px}.localbar small{line-height:1.6}.controls .row{min-height:32px}}
+
+.origin-name{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere}
+.origin-icon{flex:none;width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
+.origin-text{padding:14px 19px;background:#092231;line-height:1.8;overflow-wrap:anywhere}
+.origin-text p+p{margin-top:8px;color:#b4e4db}
+.origin-photo{display:block;max-width:100%;width:auto;height:auto;margin:4px auto 10px}
+#browse{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:10px 0;font-size:14px}
+#browse button{flex:none;padding:6px 12px}
+#lookfor{width:100%;margin-bottom:10px}
+#browse span{color:var(--muted)}
+#identity{pointer-events:none}
+summary span:last-child{overflow-wrap:anywhere}
+@media(max-width:600px){.origin-name{gap:7px}.origin-icon{width:33px;height:33px}#browse{gap:4px}#browse button{padding:5px 8px}#kinds button{padding:5px}#picks{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb canvas{height:64px}}
+</style></head>
+<body><main><header><h1>客户端资料</h1><div class="line headerlinks"><a class="btn" href="./">返回游戏</a></div></header><nav id="nav" aria-label="资料分类"></nav>
+<section id="content" aria-live="polite">正在载入客户端资料…</section>
+<footer>来源为 update.pkg、combineUpdate0.pkg、objects2.pkg、objects.pkg、objects3.pkg 和 objects4.pkg。装备名称、对话和图层取自包内文件。未解析的字段保留原值，客户端对话不代表当前服务器规则。</footer>
+<dialog id="viewer"><div class="row"><strong id="iname"></strong><form method="dialog"><button>关闭</button></form></div><div class="frames"></div><div class="file" id="ipath"></div></dialog></main>
+<script src="./souls.js"></script><script src="./roster.js"></script><script src="./pkg-actor.js"></script><script src="./parts.js"></script><script src="./handbook.js"></script><script src="./skills.js"></script><script src="./source.js"></script></body></html>

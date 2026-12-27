@@ -1,0 +1,295 @@
+/* The two training controls use the supplied interface sprites. */
+#beast19 .train20 button.level22,
+#beast19 .train20 button.evolve22{
+ border:0;box-shadow:none;text-shadow:none;color:transparent;min-height:36px;
+ padding:0;background:transparent center/contain no-repeat;touch-action:manipulation
+}
+#beast19 .train20 button.level22{width:88px;background-image:url(beast19/train-levelupbtn-0.png)}
+#beast19 .train20 button.level22:active{background-image:url(beast19/train-levelupbtn-1.png)}
+#beast19 .train20 button.evolve22{width:110px;background-image:url(beast19/train-evolvebtn-0.png)}
+#beast19 .train20 button.evolve22:active{background-image:url(beast19/train-evolvebtn-1.png)}
+#beast19 .trainTools22{flex-wrap:wrap;justify-content:center}
+#beast19 .br.petTools22{display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:4px}
+#beast19 .petTools22 button{padding:4px 1px;min-height:36px;line-height:1.15;font-size:13px}
+#beast19 .petTools22 button:first-child,#beast19 .freeLink22 button,#beast19 .pickerFoot22 button{
+ background:linear-gradient(#ffd86c,#e6861a 64%,#b96015);color:#512600;border:1px solid #ffeaa1;
+ text-shadow:0 1px #ffe597;font-weight:bold;box-shadow:inset 0 0 0 1px #b76520,0 2px 1px #001c2a
+}
+#beast19 .petTools22 button.danger22,#beast19 .erase22 button.danger22{
+ background:linear-gradient(#954b46,#642f32);color:#fff7dd;border-color:#e78a67;text-shadow:0 1px #461b18
+}
+#beast19 .box20.erase22{padding:15px;gap:10px;max-height:94%;overflow-y:auto}
+#beast19 .erase22>p:last-of-type{font-size:12px;color:#adced8}
+#beast19 .erase22 button{flex:1;min-height:38px}
+#beast19 .freeLink22{background:#001f32;border-radius:5px;padding:2px 4px 2px 8px;color:#afe5ee}
+#beast19 .freeLink22 button{min-height:32px}
+#beast19 .chooserMask22{background:#001324cd;grid-template-rows:minmax(0,1fr)}
+#beast19 .box20.chooser22{
+ width:min(584px,95%);height:min(452px,94%);padding:10px 13px;gap:8px;
+ grid-template-rows:auto auto auto minmax(0,1fr) auto;
+ background:linear-gradient(160deg,#066583,#003752 52%,#002536);
+ border:2px solid #57d5e9;box-shadow:inset 0 0 0 2px #003957,0 6px 18px #00121cc0
+}
+#beast19 .chooser22>.br{justify-content:space-between;gap:8px}
+#beast19 .chooser22 .pickerTitle22 b{color:#fff2bb;font-size:18px;letter-spacing:2px;text-shadow:0 2px 1px #002633}
+#beast19 .pickerTitle22 button{min-height:32px;background:#003c54;padding-inline:13px}
+#beast19 .eggTypes22{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#beast19 .eggTypes22 button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:linear-gradient(#073d53,#002336);border:1px solid #1a8dae;padding:4px 0;font-size:13px
+}
+#beast19 .eggTypes22 button[data-free-egg="18"]{color:#92f0ec}
+#beast19 .eggTypes22 button[aria-pressed=true]{border-color:#ffe071;background:radial-gradient(ellipse at 50% 38%,#aa712f,#492500);box-shadow:inset 0 0 0 1px #ffb947;color:#fff6bf;text-shadow:0 1px 2px #441806}
+#beast19 .eggTypes22 .pickArt22{position:static;width:90%;height:42px;object-fit:contain;filter:drop-shadow(0 2px 2px #00101ac0)}
+#beast19 .allTypes22 select{flex:1;background:#002d44;border-color:#178ba9}
+#beast19 .allTypes22 small{color:#b7edf2;white-space:nowrap;font-size:13px}
+#beast19 .chooseResults22{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#2bb0cd #002638;background:#001d2b;border:1px solid #0b7697;border-radius:6px;padding:0 6px 6px}
+#beast19 .chooseResults22 .eggprobs21{position:sticky;top:0;justify-content:space-evenly;background:#002536;padding:6px 0;flex-wrap:wrap;margin-bottom:4px;border-bottom:1px solid #0c526a}
+#beast19 .chooseResults22 .eggpool21{grid-template-columns:repeat(6,minmax(0,1fr))}
+#beast19 .eggpool21 .result22{display:grid;justify-items:center;gap:3px;border:1px solid #074a5e;border-radius:5px;background:#003147;padding:5px 0;font-size:12px;line-height:1.2;text-align:center}
+#beast19 .pickerFoot22 button{min-width:112px;min-height:39px}
+#beast19 .pickerFoot22 span{color:#c6ebf2;font-size:13px}
+#beast19 .book22:not([hidden]){display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12px}
+#beast19 .book22 span{color:#b4cdda;padding:2px 4px;background:#002336;border-radius:4px}
+#beast19 .book22 span[data-done=true]{color:#ffe17e}
+#beast19 .birth21>div.babyInfo22{top:25%;right:8%;max-height:51%;overflow-y:auto}
+#beast19 .birth21>div.babyInfo22 p{margin:0}
+#beast19 .mask20{grid-template-rows:minmax(0,1fr)}
+#beast19 .mask20 .box20:not(.chooser22){max-height:94%;overflow:auto;overscroll-behavior:contain}
+@media(max-width:590px){
+ #beast19 .box20.chooser22{padding:9px 7px;height:min(540px,94%);gap:6px}
+ #beast19 .eggTypes22{gap:3px}
+ #beast19 .eggTypes22 button{font-size:12px}
+ #beast19 .eggTypes22 .pickArt22{height:34px}
+ #beast19 .chooseResults22 .eggpool21{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #beast19 .petTools22 button{font-size:12px}
+ #beast19 .trainTools22{gap:4px}
+ #beast19 .trainTools22 button{padding:4px;font-size:12px}
+ #beast19 .birth21>div.babyInfo22{gap:1px}
+ #beast19 .birth21>div.babyInfo22 strong{font-size:15px}
+}
+@media(max-height:440px){
+ #beast19 .box20.chooser22{padding:6px 9px;gap:4px;height:97%}
+ #beast19 .eggTypes22 .pickArt22{width:min(28%,32px);height:30px}
+ #beast19 .eggTypes22 button{flex-direction:row;font-size:12px;min-height:35px;padding:1px 0}
+ #beast19 .pickerTitle22 button,#beast19 .allTypes22 select{min-height:29px}
+ #beast19 .pickerFoot22 button{min-height:33px}
+ #beast19 .chooseResults22 .eggprobs21{padding:3px 0}
+ #beast19 .petTools22 button{font-size:12px;min-height:32px}
+ #beast19 .eggbody21 .freeLink22 button{font-size:12px;min-height:29px}
+}
+@media(max-width:365px){
+ #beast19 .br.petTools22{grid-template-columns:repeat(2,1fr)}
+ #beast19 .pickerFoot22 span{font-size:11px}
+ #beast19 .pickerFoot22 button{min-width:87px}
+ #beast19 .eggTypes22 button{font-size:11px}
+}
+#beast19 .mask20{grid-template-columns:minmax(0,1fr)}
+#beast19 .train20 .br.feed22{justify-content:center;width:100%}
+#beast19 .train20 button.auto22{
+ background:transparent url(beast19/train-autochoosebtn-0.png) center/contain no-repeat;
+ width:81px;min-height:36px;padding:0;border:none;box-shadow:none;color:transparent;text-shadow:none
+}
+#beast19 .train20 button.auto22:active{background-image:url(beast19/train-autochoosebtn-1.png)}
+#beast19 .train20>div:first-child p:first-of-type{min-height:36px;height:auto}
+#beast19 .mask20 .box20 p{overflow-wrap:anywhere}
+#beast19 .mask20 .box20:not(.chooser22) .br:last-child{position:sticky;bottom:0;background:#003750;padding-block:3px}
+#beast19 .sheet [hidden]{display:none!important}
+/* Beast training and published skill notes */
+#beast19 .skillGrid23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#beast19 .skillGrid23 button{padding:5px;background:linear-gradient(#07556e,#01364d);border:1px solid #117993;text-align:left}
+#beast19 .skillGrid23 button[aria-pressed=true]{background:linear-gradient(#136768,#094453);border-color:#ffc66b;box-shadow:inset 0 0 5px #ffdb7150}
+#beast19 .skillLine23{flex:1;gap:6px;text-align:left}
+#beast19 .skillLine23 strong{display:block;font-size:13px;color:#ffdf9c;line-height:1.3;overflow-wrap:anywhere}
+#beast19 .skillLine23 small{color:#c6edf6;font-size:11px}
+#beast19 img.skillArt23,#beast19 .train20 .br img.skillArt23{flex:none;width:32px;height:32px;object-fit:contain;border-radius:5px;padding:2px;background:#001920;border:1px solid #0299ba;box-shadow:0 1px 3px #00131e}
+#beast19 .legend23,#beast19 .train20 p.legend23{font-size:11px;color:#afddea;font-weight:400}
+#beast19 .box20.skillBook23{width:min(510px,94%);gap:10px;padding:13px}
+#beast19 .box20.skillBook23>.spread{justify-content:space-between}
+#beast19 .babySkills23{gap:2px;flex-wrap:wrap}
+#beast19 .babySkills23 img.skillArt23{width:23%;max-width:29px;height:auto}
+#beast19 .train20>div:last-child{padding-inline:5px;padding-bottom:10px;background:#178bb6;border-radius:9px;border:1px solid #146688;background:linear-gradient(transparent 0 263px,#0a7297 400px,#045272)}
+#beast19 .train20{background-color:#0c739a;align-items:start}
+#beast19 .train20 .evoPane23{position:relative;flex:none;width:min(100%,326px);aspect-ratio:326/245;background:url(beast19/skills/evolvebg.png) center/100% 100% no-repeat}
+#beast19 .evoPane23>.targets23,#beast19 .evoPane23>.rowIcons23{position:absolute;inset:18% 2% auto;height:15%;justify-content:center;gap:4px}
+#beast19 .evoPane23>.rowIcons23{top:49%;height:13%}
+#beast19 .rowIcons23>div{display:flex;align-items:center;gap:2px}
+#beast19 .evoPane23 .targets23 button{display:flex;gap:2px;align-items:center;padding:0 2px;border:0;background:transparent;box-shadow:none;min-height:28px}
+#beast19 .evoPane23 .targets23 button img,#beast19 .train20 .evoPane23 .br img.skillArt23{width:26px;height:26px;object-fit:contain}
+#beast19 .evoPane23 .targets23 button small,#beast19 .train20 .rowIcons23 small{font-size:11px;line-height:1.12}
+#beast19 .evoPane23 .fee23{position:absolute;top:66%;width:40%;left:40%;color:#ffec9a;line-height:1.65}
+#beast19 .evoPane23 .evoAction23{position:absolute;top:80%;left:50%;transform:translateX(-50%);min-height:29px;padding:3px;white-space:nowrap}
+#beast19 .train20 .matsPreview23{width:96%;overflow-x:auto;background:#001e30;border-radius:4px;gap:4px;scrollbar-width:thin}
+#beast19 .matsPreview23:empty{display:none}
+#beast19 .matsPreview23 button{flex:none;padding:2px;border:0;background:transparent}
+#beast19 .matsPreview23 button img{width:34px;height:34px;background:var(--frame) center/contain no-repeat;padding:2px}
+#beast19 .mutHero23{background:#002034;border-radius:6px;padding:6px;color:#ffe2a2}
+#beast19 .mutHero23 img{height:40px;width:40px}
+#beast19 .upgrade23{width:100%;padding:7px;border-radius:7px;background:#002c3e;border:1px solid #188eae;display:grid;grid-template-columns:100%;gap:5px}
+#beast19 .upgrade23 select{width:100%}
+#beast19 .upgrade23 .only23{width:100px;min-height:33px;color:transparent;border:0;text-shadow:none;box-shadow:none;background:transparent url(beast19/skills/only.png) center/contain no-repeat}
+#beast19 .upgrade23 .compare23,#beast19 .skillResult23 .beforeAfter23{display:grid;grid-template-columns:1fr 1fr;gap:11%;padding:5px;background:#00151c url(beast19/skills/skillreplacebgbig.png) center/100% 100% no-repeat;min-height:50px;border-radius:5px}
+#beast19 .compare23>b{display:none}
+#beast19 .box20.result23{position:relative;display:block;width:min(447px,94%,105dvh);aspect-ratio:447/373;text-align:center;border:0;padding:0;background:transparent url(beast19/skills/evolvebeastrstbg.png) center/100% 100% no-repeat}
+#beast19 .box20.result23.skillResult23{aspect-ratio:447/323;background-image:url(beast19/skills/evolveskillrstbg.png)}
+#beast19 .box20.result23> b{position:absolute;top:4%;left:0;right:0;color:#ffdf94;line-height:1.2}
+#beast19 .resultBody23{position:absolute;inset:20% 10% 8%;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+#beast19 .resultBody23 .beforeAfter23{width:96%;height:40%;justify-content:space-around}
+#beast19 .resultBody23 .beforeAfter23>div{display:grid;justify-items:center;gap:3px}
+#beast19 .resultBody23 .beforeAfter23 img{width:clamp(28px,9vw,44px);height:auto}
+#beast19 .resultBody23 button{min-width:90px}
+#beast19 .train20 .upgrade23 p{font-size:12px;font-weight:400;text-align:left}
+@media(max-width:745px),(max-height:430px){
+ #beast19 .train20 .evoPane23{aspect-ratio:auto;display:flex;flex-direction:column;gap:6px;padding:7px 3px;background:#001e2a;border-radius:7px}
+ #beast19 .train20 .evoPane23>*{position:static;inset:auto;width:auto;height:auto;transform:none}
+ #beast19 .train20 .evoPane23>.br{flex-wrap:wrap}
+ #beast19 .train20 .evoPane23:before{content:'可进化灵兽';font-weight:bold;color:#ffc66b}
+ #beast19 .train20 .evoPane23 .rowIcons23{border-top:1px solid #047291;padding-top:5px}
+ #beast19 .train20 .evoPane23 .fee23:before{content:'三国币　'}
+ #beast19 .train20 .upgrade23 .skillLine23{flex-direction:column;text-align:center;gap:2px}
+ #beast19 .train20 .upgrade23>.br{flex-wrap:wrap;justify-content:center}
+ #beast19 .train20 .upgrade23 .skillLine23 strong{font-size:11px}
+ #beast19 .train20 .upgrade23{padding:5px}
+ #beast19 .train20 .upgrade23 .compare23{background-size:100% 47px}
+}
+@media(max-width:420px){
+ #beast19 .skillLine23 strong{font-size:12px}
+ #beast19 .skillLine23 small{font-size:10px}
+ #beast19 .skillLine23{gap:3px}
+ #beast19 .skillGrid23 button{padding:4px 2px}
+ #beast19 .box20.skillBook23{padding:8px}
+}
+#beast19 .train20 .evoPane23 .rowIcons23>div{flex:0 1 auto;min-width:0}
+#beast19 .train20 .evoPane23 .rowIcons23 small{overflow:hidden;overflow-wrap:anywhere;max-height:2.24em}
+#beast19 .train20 .evoPane23 .targets23:has(>button:nth-child(4)) button small{display:none}
+#beast19 .box20.result23 .resultBody23 p{max-height:4em;overflow-y:auto}
+#beast19 .upgrade23 .compare23 .skillLine23{justify-content:center}
+#beast19 .train20>div:first-child{padding-bottom:20px}
+#beast19 .skillBook23>.skillGrid23{min-height:min-content}
+.pending25{display:inline-grid;place-items:center;min-width:36px;min-height:28px;border:1px solid #967545;border-radius:7px;color:inherit;background:#9a74431c;font:600 11px monospace}.pairs25{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:5px;margin:6px 0}.pairs25>div{display:flex;align-items:center;gap:5px;font-size:13px}.pairs25 img{width:30px;height:30px;border-radius:50%}
+
+#beast19 .rail27{display:flex;position:relative;gap:5px;overflow-x:auto;max-width:100%;padding:4px 2px;scrollbar-width:thin;flex:none;overscroll-behavior:contain}
+#beast19 .rail27[hidden]{display:none}
+#beast19 .rail27 button.pet27{display:flex;flex:0 0 148px;min-width:0;flex-direction:column;align-items:stretch;gap:4px;padding:5px;height:auto;border:1px solid #367789;border-radius:7px;background:linear-gradient(#105471,#06273b);color:#fff;text-align:left}
+#beast19 .rail27 button.pet27[aria-pressed=true],#beast19 .tabs27 button[aria-pressed=true]{border-color:#ffe782;box-shadow:inset 0 0 0 1px #e9ad45;background:linear-gradient(#126b7e,#0c394a)}
+#beast19 .top27,#beast19 .icons27{display:flex;align-items:center;gap:5px;min-width:0}
+#beast19 .top27>span{display:block;font:bold 13px/16px sans-serif}
+#beast19 .top27 small{display:block;font:11px/15px sans-serif;color:#afe5f4}
+#beast19 .pet27[data-tier="5"] .top27 span{color:#ff90fa}
+#beast19 .pet27[data-tier="4"] .top27 span{color:#ffd060}
+#beast19 .pet27[data-tier="3"] .top27 span{color:#87edff}
+#beast19 .rail27 .top27>img{width:32px;height:32px;object-fit:contain}
+#beast19 .icons27{gap:4px;min-height:27px}
+#beast19 .rail27 .tag27{display:block;position:relative;flex:0 0 29px;width:29px;height:29px}
+#beast19 .rail27 .tag27 img.skillArt23,#beast19 .rail27 .tag27 .pending25{display:block;box-sizing:border-box;width:29px;height:29px;object-fit:contain;padding:0;font:9px/24px sans-serif}
+#beast19 .tag27 i{position:absolute;bottom:-1px;right:-1px;font:bold 11px/13px sans-serif;background:#07202b;color:#ffe05a;border-radius:4px;padding:0 2px}
+#beast19 .picker27{width:min(640px,94%);max-height:95%;overflow:auto}
+#beast19 .picker27 .rail27{flex-wrap:wrap;justify-content:center}
+#beast19 .choose27{font-size:12px;margin:3px 0}
+#beast19 .tabs27{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:3px;margin:5px 0}
+#beast19 .tabs27 button{display:flex;align-items:center;justify-content:center;height:auto;min-height:41px;padding:3px;font-size:11px;white-space:normal}
+#beast19 .tabs27 img.skillArt23{width:30px;height:30px;flex:none}
+#beast19 .upgrade23 .compare23:has(.change27){display:flex;flex-wrap:wrap;height:auto;justify-content:center;background:#062b3b;padding:5px}
+#beast19 .change27{flex:1 0 100%;font:12px/1.6 sans-serif;color:#c0e0eb;text-align:left}
+#beast19 .change27 b{display:block;color:#fce093}
+#beast19 .sub27,#beast19 .upgrade23,#beast19 .train20>div{min-width:0;max-width:100%}
+#beast19 .rowIcons23>div{cursor:pointer}
+#beast19 .mask20 .box20.modal21{width:min(624px,96%);height:auto;max-height:94%;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;overflow:auto}
+#beast19 .mask20 .box20.modal21>*{flex:none;margin:0}
+#beast19 .modal21 .mut21{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:4px;max-height:100px;overflow:auto}
+#beast19 .modal21 .mut21 .br{margin:0;font-size:12px}
+#beast19 .mask20 .box20.modal21>.br:last-child{position:sticky;bottom:-10px;background:#003147;padding:5px;z-index:2}
+#beast19 .modal21 .rail27{min-height:84px}
+#beast19 .train20 .upgrade23 .compare23:has(.change27){gap:4px}
+#beast19 .rate27{display:flex;align-items:center;justify-content:center;gap:5px;color:#ffda83;font-size:12px;flex-wrap:wrap}
+#beast19 .rate27 input{background:#041e2d;color:white;border:1px solid #458994;width:68px;padding:6px;border-radius:4px}
+#beast19 .rate27 button{padding:5px;font-size:12px}
+#beast19 .train20>div:first-child{position:sticky;top:0}
+#beast19 .modal21 .mutHero23{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#beast19 .modal21 .mutHero23 .skillArt23{width:27px;height:27px}
+#beast19 .mask20 .box20.modal21>select{display:none}
+#beast19 .mask20 .box20.modal21>.br:last-child{position:static}
+#beast19 .modal21 .rail27{scrollbar-width:thin}
+#beast19 .modal21 .rail27 .pet27[aria-pressed=true] .top27:after{content:'✓';margin-left:auto;color:#ffeb7b}
+#beast19 .upgrade23 .rate27 input{width:67px;max-width:35%}
+
+/* Evolution: both panels use the currently selected individual. */
+#beast19 .train20>div.evolution28{gap:6px;padding:45px 8px 12px;background:linear-gradient(transparent 38px,#083347eb 53px,#032438 80%);border:0}
+#beast19 .evolution28 :is(.pair28,.pick28,.buttons28){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px;align-items:stretch}
+#beast19 .evolution28 .pair28{position:relative;background:linear-gradient(#051b2b,#0d3544);border:1px solid #1d6377;box-shadow:inset 0 2px 8px #001824;border-radius:7px;gap:0}
+#beast19 .tile28{padding:6px 0;display:grid;align-content:start;justify-items:center;gap:3px;min-width:0}
+#beast19 .tile28+.tile28{border-left:1px solid #155164}
+#beast19 .train20 .tile28 b{font-size:13px;line-height:1.12}
+#beast19 .train20 .tile28 small{font:11px/1.25 sans-serif;color:#c7eaf7}
+#beast19 .train20 .tile28>small:first-child{color:#ffdf8a;font-weight:bold}
+#beast19 .train20 .tile28:last-child>small:first-child{color:#ffb198}
+#beast19 .train20 .tile28>img,#beast19 .empty28{box-sizing:border-box;width:41px;height:41px;object-fit:contain;border:1px solid #c69155;background:#031a28;border-radius:6px}
+#beast19 .tile28 .empty28{font:24px/39px sans-serif;color:#589dad;border:1px dashed #397b91}
+#beast19 .train20 .dots28{display:flex;align-items:center;justify-content:center;max-width:100%;gap:2px;flex-wrap:wrap}
+#beast19 .dots28>span{display:flex;position:relative}
+#beast19 .dots28 i{position:absolute;bottom:-2px;right:-1px;font:bold 11px/13px sans-serif;background:#03202a;color:#ffdd6a;border-radius:4px;padding:0 2px}
+#beast19 .evolution28 .dots28 :is(img.skillArt23,.pending25){box-sizing:border-box;width:24px;height:24px;padding:0;min-width:0;font:9px/23px sans-serif;overflow:hidden}
+#beast19 .evolution28 :is(.pick28,.buttons28) button{font-size:13px;line-height:1.18;min-height:30px;white-space:normal;margin:0;padding:4px 1px}
+#beast19 .evolution28 .pick28 button{background:linear-gradient(#157591,#044257);border-color:#2995ad}
+#beast19 .buttons28 button.gold,#beast19 .pick28 button:first-child.choose27,#beast19 .result28 .decide28 button:first-child{background:linear-gradient(#fb942e,#b04e06);border:1px solid #ffd266;color:#fff7d9;text-shadow:0 1px 2px #6c3905}
+#beast19 .evolution28 .pick28 button:first-child.choose27,#beast19 button.green28{background:linear-gradient(#80b628,#39720d);border:1px solid #cff263;text-shadow:0 1px 1px #274508;color:#fff}
+#beast19 .buttons28 button:disabled,#beast19 .pick28 button:disabled{filter:grayscale(1);opacity:.66}
+#beast19 .train20 .possible28{width:100%;box-sizing:border-box;background:#021d2a;box-shadow:inset 0 1px 5px #00131f;border:1px solid #105064;border-radius:6px;padding:7px 8px;display:grid;gap:5px;text-align:left}
+#beast19 .train20 .possible28>b{font-size:13px;color:#ffcd78;text-align:center}
+#beast19 .train20 .possible28 p,#beast19 .train20 .why28{font:12px/1.42 sans-serif;color:#cce9f6;margin:0}
+#beast19 .opportunity28{min-width:0;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#beast19 .opportunity28>small:first-child{margin-right:auto;color:#ffdc83}
+#beast19 .opportunity28>span{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:29%}
+#beast19 .evolution28 .opportunity28 small{font:11px/1.22 sans-serif;overflow-wrap:anywhere;text-align:center}
+#beast19 .evolution28 .opportunity28>span small{font-size:10px}
+#beast19 .opportunity28 img{cursor:pointer}
+#beast19 .train20 .possible28 .sim28{display:block;font:11px/1.45 sans-serif;color:#89c4d7;text-align:center}
+#beast19 .balance28{width:100%;color:#ffe395;font:12px/1.5 sans-serif;border-radius:4px;background:#011826}
+#beast19 .balance28[data-low=true]{color:#ffa68f}
+#beast19 .mask20 .box20.modal21:is(.stats28,.result28){width:min(450px,95%);gap:9px;padding:14px;background:linear-gradient(168deg,#10546c,#052e40 34%,#012232);border:2px solid #2aabcd;box-shadow:inset 0 0 0 3px #06364a,0 7px 25px #00151b}
+#beast19 .result28> b{color:#ffdd87;font-size:16px;text-align:center}
+#beast19 .stat28{display:grid;grid-template-columns:1fr 1.55fr auto;align-items:center;gap:5px;padding:8px;background:#021d2a;font-size:12px;border-radius:4px}
+#beast19 :is(.modal21,.tile28) [data-color="1"]{color:#9ee957}
+#beast19 :is(.modal21,.tile28) [data-color="2"]{color:#62ccff}
+#beast19 :is(.modal21,.tile28) [data-color="3"]{color:#ffa044}
+#beast19 .result28 .compare28{background:#001c2a;padding:10px 4px;border:1px solid #0b576c;border-radius:6px;text-align:center;color:#ffcf66}
+#beast19 .compare28>div{display:grid;justify-items:center;flex:1;min-width:0;gap:4px;font-size:13px}
+#beast19 .compare28>div img{width:48px;height:48px;object-fit:contain}
+#beast19 .compare28 small{font:12px/1.35 sans-serif;color:#c7edf2}
+#beast19 .result28 .rows28{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:4px}
+#beast19 .result28 .skillLine23{background:#073549;padding:6px;border-radius:5px;font-size:12px}
+#beast19 .result28 .skillLine23 small{display:block;color:#ffdc75}
+#beast19 .result28 .timer28{color:#ffa789;font-size:13px;text-align:center}
+#beast19 .result28 .decide28 button{min-width:86px}
+#beast19 .result28 p,#beast19 .stats28 p{font:12px/1.45 sans-serif;color:#b9deed}
+@media(max-width:540px) and (orientation:portrait){
+ #beast19 .layout .train20{display:flex;flex-direction:column;background:#093449;padding:4px;gap:8px}
+ #beast19 .layout .train20>div{position:static;width:100%;padding:6px;border:1px solid #17748e;box-sizing:border-box;border-radius:8px;background:linear-gradient(#09425b,#052737)}
+ #beast19 .layout .train20>div::before{content:'灵兽升级';font-size:15px;color:#ffda78;font-weight:700}
+ #beast19 .layout .train20>div.evolution28::before{content:'灵兽进化'}
+ #beast19 .layout .train20>div:last-child{order:-1}
+ #beast19 .train20>div:first-child select:nth-of-type(2){margin-top:0}
+}
+
+#beast19 .train20>div:first-child{background:linear-gradient(transparent 38px,#073549 48px,#052b3d);border-radius:7px;padding-top:46px;gap:6px;position:static}
+#beast19 .train20>div:first-child p:first-of-type{line-height:1.4;min-height:18px;margin:0}
+#beast19 .train20>div:first-child select:nth-of-type(2){margin-top:0}
+#beast19 .train20 .feedLabel28{font-size:13px;color:#ffda81}
+#beast19 .train20 .br.matsPreview23{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;padding:5px;gap:5px;min-height:0;overflow:visible;height:auto;justify-items:center;background:#001f30}
+#beast19 .train20 .matsPreview23 :is(button,.emptyMat28){min-height:0;width:min(100%,40px);height:auto;aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;padding:0;border:1px solid #19627a;border-radius:6px;background:linear-gradient(145deg,#063044,#032334)}
+#beast19 .train20 .matsPreview23 button img{max-width:100%;max-height:100%;object-fit:contain}
+#beast19 .emptyMat28:after{content:'◇';font-size:21px;color:#14516a}
+#beast19 .result28 .decide28{flex-wrap:wrap}
+#beast19 .mask20 .box20.modal21.result28{background:#032438 url(beast19/skills/evolveskillrstbg.png) center/100% 100% no-repeat;border:0;box-shadow:0 7px 25px #00151b;padding:14px 22px 22px}
+#beast19 .result28>b{padding:0 0 7px}
+#beast19 .result28 .timer28:empty{display:none}
+#beast19 .rail27 .top27 small{white-space:nowrap;font-size:11px}
+@media(max-width:540px) and (orientation:portrait){
+ #beast19 .layout .train20>div:first-child{padding-top:6px}
+}
+
+#beast19 .rail27 .icons27{flex-wrap:wrap;justify-content:center}
+#beast19 .rail27 .tag27,#beast19 .train20 .dots28>span{display:flex;flex-direction:column;align-items:center;height:auto;flex:0 0 60px;width:60px;gap:2px}
+#beast19 .rail27 .tag27 i,#beast19 .dots28 i{bottom:auto;top:16px;right:10px}
+#beast19 .dots28 i{top:12px}
+#beast19 .rail27 .tag27 .name29,#beast19 .train20 .dots28 .name29{display:block;font:11px/14px sans-serif;color:#ffe39b;white-space:nowrap;text-align:center}

@@ -1,0 +1,260 @@
+/* The native training sheet, independent from the other beast tabs. */
+#beast19[open][data-training="1"]{
+ display:block;width:799px;height:590px;max-width:none;max-height:none;
+ padding:0;border:0;margin:auto;position:fixed;inset:0;background:transparent url(beast19/train30/background.png) top left no-repeat;
+ color:#eee;font:12px/1.2 "Microsoft YaHei",sans-serif;text-shadow:1px 1px 1px #000,-1px -1px 1px #000;
+ text-size-adjust:none;-webkit-text-size-adjust:none
+}
+#beast19[data-training="1"]::backdrop{background:transparent}
+#beast19[data-training="1"]::before,#beast19[data-training="1"]::after{
+ content:"";position:absolute;pointer-events:none;z-index:1;background:transparent no-repeat
+}
+#beast19[data-training="1"]::before{left:24px;top:498px;width:72px;height:79px;background-image:url(beast19/train30/foreground_lb.png)}
+#beast19[data-training="1"]::after{left:644px;top:462px;width:143px;height:123px;background-image:url(beast19/train30/foreground_rb.png)}
+#beast19[data-training="1"] .top{top:41px;left:742px;width:44px;height:42px}
+#beast19[data-training="1"] .top>span{display:none}
+#beast19[data-training="1"] .top button.close19{width:44px;height:42px;min-height:0;color:transparent;text-shadow:none;box-shadow:none;background:transparent url(beast19/train30/closebtn.png) center -9px no-repeat}
+#beast19[data-training="1"] .tabs{position:absolute;inset:86px auto auto 137px;width:444px;height:26px;gap:3px}
+#beast19[data-training="1"] .tabs button{height:26px;padding:0;min-height:0;box-shadow:none;border:0;text-shadow:none;color:transparent}
+#beast19[data-training="1"] .tabs button:nth-child(3){order:2!important}
+#beast19[data-training="1"] .tabs button:nth-child(4){order:3!important}
+#beast19[data-training="1"] .layout.full20{position:absolute;inset:116px auto auto 56px;display:block;width:687px;height:430px;overflow:visible}
+#beast19[data-training="1"] .layout .details,#beast19[data-training="1"] .layout .sheet{height:100%;width:100%;display:block;padding:0;overflow:visible;border:0;background:none}
+#beast19[data-training="1"] .tip:not(:empty){position:absolute;left:50%;transform:translateX(-50%);top:74%;padding:6px 14px;background:#00131ff0;pointer-events:none;z-index:4;border-radius:5px}
+#beast19 .board30{position:relative;width:687px;height:430px;background:url(beast19/train30/t-background.png)}
+#beast19 .left30,#beast19 .right30{position:absolute;top:0;width:326px;height:430px}
+#beast19 .left30{left:0}
+#beast19 .right30{right:14px}
+#beast19 :is(.board30,.pack30,.result30,.query30) button{
+ min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:pointer;text-shadow:none;font-size:0;color:transparent;touch-action:manipulation
+}
+#beast19 :is(.board30,.pack30,.result30,.query30) button:disabled{opacity:1;filter:grayscale(1);cursor:default}
+#beast19[data-training="1"] button.sprite30{
+ position:absolute;background:transparent var(--art) 0 0 no-repeat;width:var(--w);height:var(--h);transition:none
+}
+#beast19[data-training="1"] button.sprite30:hover{background-position:0 33.3333%}
+#beast19[data-training="1"] button.sprite30:active{background-position:0 66.6667%}
+#beast19[data-training="1"] button.sprite30:disabled{background-position:0 100%;filter:none}
+#beast19 .feedPick30{--art:url(beast19/train30/t-choosebeastbtn.png);--w:67px;--h:21px;top:129px;left:129px}
+#beast19 .instruction30,#beast19 .xp30{position:absolute;top:164px;left:29px;width:268px;text-align:left;line-height:13px}
+#beast19 .left30>.badge30{position:absolute;left:138px;top:53px}
+#beast19 .left30 .xp30{top:194px;text-align:center;line-height:16px}
+#beast19 .exp30{position:absolute;left:29px;top:169px;width:268px;height:17px;appearance:none;border:0;background:url(beast19/train30/t-expbar_bg.png);padding:2px}
+#beast19 .exp30::-webkit-progress-bar{background:none}
+#beast19 .exp30::-webkit-progress-value{background:url(beast19/train30/t-expbar_cover_green.png)}
+#beast19 .controls30{position:absolute;left:29px;top:245px}
+#beast19 .manual30{--art:url(beast19/train30/t-choosematerialbtn.png);--w:69px;--h:25px;left:0;top:0}
+#beast19 .auto30{--art:url(beast19/train30/t-autochoosebtn.png);--w:69px;--h:25px;left:84px;top:0}
+#beast19 .level30{--art:url(beast19/train30/t-levelupbtn.png);--w:76px;--h:27px;left:193px;top:-1px}
+#beast19 .mats30{position:absolute;left:22px;top:274px;display:grid;grid-template-columns:repeat(4,50px);grid-template-rows:50px 50px;gap:30px 26px}
+#beast19 .mats30>*{width:50px;height:50px}
+#beast19 .mats30 .empty30{background:url(beast19/train30/t-beastbg.png) -40px -8px}
+#beast19 .mats30 img{width:50px;height:50px;border-radius:8px}
+#beast19 .pair30{position:absolute;left:0;top:52px;width:326px;height:81px;background:url(beast19/train30/t-beastbg.png)}
+#beast19 .badge30{width:50px;height:50px;display:block;position:relative;color:white;text-shadow:1px 1px 1px #000,-1px -1px 1px #000,0 1px 2px #000}
+#beast19 .pair30 .badge30{position:absolute;top:6px;left:40px}
+#beast19 .pair30 .badge30+.badge30{left:236px}
+#beast19 .badge30 img,#beast19 .mats30 img{display:block;box-sizing:border-box;width:50px;height:50px;object-fit:contain;border:2px solid #9baec0;border-radius:9px 0 9px 9px;background:#031427}
+#beast19 [data-tier="2"]>img{border-color:#6bcc49}
+#beast19 [data-tier="3"]>img{border-color:#4b9df1}
+#beast19 [data-tier="4"]>img{border-color:#f8c453}
+#beast19 [data-tier="5"]>img{border-color:#ab5ce9}
+#beast19 .lv30{position:absolute;bottom:-7px;right:-6px;font:bold 16px/17px 'Arial Narrow',sans-serif;letter-spacing:-1px;color:#fffd82;-webkit-text-stroke:2px #100e00;paint-order:stroke fill}
+#beast19 .name30{position:absolute;top:55px;left:50%;transform:translateX(-50%);white-space:nowrap;font:12px/14px "Microsoft YaHei",sans-serif;color:#fff}
+#beast19 .name30 [data-color="1"]{color:#70d25a}
+#beast19 .name30 [data-color="2"]{color:#55b6f8}
+#beast19 .name30 [data-color="3"]{color:#ff892d}
+#beast19 .main30,#beast19 .sub30{--w:90px;--h:27px;top:141px}
+#beast19 .main30{--art:url(beast19/train30/t-choosetargetbtn.png);left:20px}
+#beast19 .sub30{--art:url(beast19/train30/t-choosesourcebtn.png);right:20px}
+#beast19 .panel30{position:absolute;top:175px;width:326px;height:245px}
+#beast19 .rule30,#beast19 .possible30{position:relative;width:100%;height:100%;background:url(beast19/train30/t-rulebg.png)}
+#beast19 .rule30>div{position:absolute;top:58px;left:34px;width:279px;text-align:left;font:12px/17px "Microsoft YaHei",sans-serif}
+#beast19 .rule30>div:nth-child(2){top:121px}
+#beast19 .rule30>div:nth-child(3){top:166px}
+#beast19 :is(.rule30,.query30) em{font-style:normal;color:#ff6957}
+#beast19 .panel30 .possible30{background-image:url(beast19/skills/evolvebg.png)}
+#beast19 .possible30>.badge30{position:absolute;left:153px;top:8px}
+#beast19 .possible30 button.lens30{position:absolute;left:186px;top:43px;border:1px solid #c2ff57;border-radius:4px;background:linear-gradient(#a1f535,#418006);width:20px;height:19px}
+#beast19 .lens30:before,#beast19 .lens30:after{content:"";position:absolute;display:block}
+#beast19 .lens30:before{top:2px;left:3px;border:2px solid white;width:7px;height:7px;border-radius:50%}
+#beast19 .lens30:after{top:11px;left:11px;height:2px;width:7px;background:white;transform:rotate(43deg)}
+#beast19 .groups30{position:absolute;left:104px;right:5px;top:95px;display:flex;justify-content:flex-start;gap:5px}
+#beast19 .group30{display:grid;justify-items:center;align-content:start;gap:5px;min-width:102px;color:#ffd285;font-size:12px}
+#beast19 .icons30,#beast19 .line30{display:flex;align-items:center;justify-content:center;gap:5px}
+#beast19 :is(.group30,.reports30,.swap30) .orb30{position:relative;width:26px;height:26px;color:#ffd285}
+#beast19 .group30 .icons30{gap:4px}
+#beast19 .icons30>span{position:relative}
+#beast19 .icons30 i{position:absolute;right:-3px;bottom:-3px;color:#fff894;font:bold 12px sans-serif}
+#beast19 :is(.orb30,.icons30) img.skillArt23{display:block;width:26px;height:26px;border:0;background:none;box-shadow:none;padding:0;object-fit:contain}
+#beast19 :is(.orb30,.icons30) .pending25{display:block;width:26px;height:26px;overflow:hidden;border-radius:50%;background:#084255;color:#ffe487;font:9px/26px sans-serif}
+#beast19 .fee30{position:absolute;top:166px;left:133px;width:132px;text-align:right;padding-right:3px;font:11px/20px "Arial Narrow",sans-serif;color:#ffe387}
+#beast19 .fee30 [data-low=true]{color:#ff78b5}
+#beast19 .possible30 button.only30,#beast19 .possible30 button.both30{position:absolute;top:202px;width:100px;height:28px;background:transparent url(beast19/skills/only.png) no-repeat;left:15px}
+#beast19 .possible30 button.both30{left:211px;background-image:url(beast19/train-evolvebtn-0.png)}
+#beast19 .possible30 button.both30:hover{background-image:url(beast19/train-evolvebtn-1.png)}
+#beast19 .possible30 button.only30:hover:enabled{filter:brightness(1.18)}
+#beast19 .mask20.clear30{background:transparent}
+#beast19 .pack30{position:relative;width:402px;height:476px;background:url(beast19/train30/t-packbg.png)}
+#beast19 .filters30{position:absolute;left:24px;top:14px;height:20px;width:361px;display:flex;align-items:center;gap:4px}
+#beast19 .filters30>span{width:116px;white-space:nowrap;font-weight:bold}
+#beast19 .filters30>span span{color:#ffdf40}
+#beast19 .filters30 select{min-height:20px;height:20px;width:76px;border:1px solid #45602f;border-radius:3px;color:white;font-size:12px;padding:0 1px;background:#0c1b20;accent-color:#7bbe0e}
+#beast19 .list30{position:absolute;left:17px;top:45px;display:grid;align-content:start;grid-template-columns:repeat(4,84px);grid-auto-rows:90px;height:365px;width:362px;overflow-y:auto;overflow-x:hidden;scrollbar-color:#7eca1b #22271a;touch-action:pan-y}
+#beast19 .list30 button.pet30{display:grid;width:84px;height:83px;place-items:start center;padding-top:10px;touch-action:pan-y}
+#beast19 .pet30 .name30{max-width:86px;font-size:12px}
+#beast19 .pet30 .badge30:after{content:"";position:absolute;top:2px;right:-2px;width:12px;height:12px;background:#001521;border:1px solid #376678;border-radius:2px}
+#beast19 .pet30[aria-pressed=true] .badge30:after{border:solid #9eff12;width:18px;height:8px;border-width:0 0 4px 4px;transform:rotate(-50deg);background:none;filter:drop-shadow(1px 1px 1px #041400)}
+#beast19 .pet30[data-busy=true] .badge30:before{content:"";position:absolute;top:-4px;left:-5px;background:#8ad527 url(beast19/train30/t-beastbg.png) -13px -3px/108px 27px;width:16px;height:16px;border-radius:2px}
+#beast19 .foot30{display:flex;justify-content:center;position:absolute;width:100%;bottom:19px;gap:90px}
+#beast19 button.orange30{width:62px;height:24px;border:1px solid #532608;box-shadow:inset 0 1px 2px #ffe69c,0 0 0 1px black;background:linear-gradient(#ffc18b,#f67928 49%,#d54f05 52%,#ee7d2c);border-radius:5px;color:white;text-shadow:1px 1px #612904,-1px -1px 1px #612904;font:12px/19px "Microsoft YaHei",sans-serif}
+#beast19 button.orange30:hover{filter:brightness(1.25)}
+#beast19 .hover30{position:absolute;pointer-events:none;z-index:40;padding:8px;width:324px;background:#001620f7;border:1px solid #247d8c;border-radius:6px;box-shadow:0 2px 8px #0009;text-align:left;font-size:12px}
+#beast19 .info30{display:grid;grid-template-columns:124px 1fr;align-items:center;line-height:19px}
+#beast19 .info30 canvas{position:static;display:block;width:124px;height:112px}
+#beast19 .hover30 .band30{background:linear-gradient(90deg,transparent,#0b475b,transparent);text-align:center;color:#83f3ff;margin:5px 0}
+#beast19 .hover30 .icons30{justify-content:start;padding:5px}
+#beast19 .query30{position:relative;width:230px;height:158px;background:linear-gradient(#0c4656,#002638);padding:31px 17px 0;border:5px ridge #355458;border-radius:8px;box-shadow:0 0 0 2px #101a1d,inset 0 0 0 3px #126276}
+#beast19 .query30>div:first-child{display:flex;align-content:center;flex-wrap:wrap;display:block;background:#001c29ab;padding:11px 5px;height:72px;line-height:16px}
+#beast19 .query30 .foot30{bottom:11px;left:0;gap:39px}
+#beast19 .mask20.resultMask30{background:#0009;box-shadow:0 0 0 150vmax #0009}
+#beast19 .result30{position:relative;width:447px;height:373px;background:url(beast19/skills/evolvebeastrstbg.png)}
+#beast19 .result30.solo30{height:323px;background-image:url(beast19/skills/evolveskillrstbg.png)}
+#beast19 .won30{position:absolute;top:67px;left:27px;color:#ffca62;font-size:16px;font-weight:bold}
+#beast19 .compare30{display:flex;position:absolute;top:110px;left:105px;gap:140px}
+#beast19 .timer30{position:absolute;bottom:143px;width:100%;text-align:center;color:#ff473c;font-size:12px}
+#beast19 .result30 .foot30{bottom:92px;gap:74px}
+#beast19 .result30 .foot30 .sprite30{position:static;--w:68px;--h:30px}
+#beast19 .ok30{--art:url(beast19/train30/t-okbtn.png)}
+#beast19 .commit30{--art:url(beast19/train30/t-confirmbtn.png)}
+#beast19 .cancel30{--art:url(beast19/train30/t-rollbackbtn.png)}
+#beast19 .reports30{position:absolute;bottom:16px;left:20px;right:20px;height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
+#beast19 .up30{position:absolute;right:0;bottom:0;width:11px;height:16px;background:url(beast19/train30/skill-up.png) no-repeat;pointer-events:none}
+#beast19 .swap30{position:absolute;top:78px;left:51px;width:345px;height:60px;background:url(beast19/skills/skillreplacebgbig.png);display:flex;align-items:center;justify-content:space-around}
+#beast19 .result30:not(.solo30) .swap30{top:187px;height:40px;background-image:url(beast19/train30/t-skillreplacebgsmall.png)}
+#beast19 .result30:has(.swap30) .timer30{bottom:125px}
+
+
+/* Training. Keep the two original panes in landscape. */
+#beast19[data-training="1"] .top button.close19{background:none;position:relative;border:none}
+#beast19[data-training="1"] .top button.close19:after{position:absolute;content:"";width:17px;height:20px;left:14px;top:10px;background:url(beast19/train30/closebtn.png) 0 -20px no-repeat}
+#beast19[data-training="1"] .top button.close19:hover:after{background-position:0 -40px}
+#beast19[data-training="1"] button.sprite30:enabled:not(:active){background-position:0 33.3333%}
+#beast19[data-training="1"] button.sprite30:hover:enabled{filter:brightness(1.14)}
+#beast19 .possible30 .both30:enabled{background-image:url(beast19/train-evolvebtn-1.png)}
+#beast19 .possible30 .only30:enabled{filter:brightness(1.33)}
+#beast19 .possible30 .groups30{left:102px;right:5px;justify-content:space-evenly;gap:3px;top:94px}
+#beast19 .group30{min-width:0;flex:1 0 auto}
+#beast19 .group30:only-child{flex:none;width:100%}
+#beast19 .none30{color:#9fcbd5;line-height:42px;text-align:center;font-size:13px;grid-column:1/-1}
+#beast19 .lock30,#beast19 .guide30{position:absolute;text-align:center;color:#ffe883;font-size:12px;line-height:15px}
+#beast19 .guide30{top:79px;right:9px;width:114px;padding:4px;background:#061728e6;border-radius:4px}
+#beast19 .lock30{top:146px;width:100%;background:#032433}
+#beast19 .fee30{color:#fde794}
+#beast19 .fee30 [data-low="false"]{color:#ed90f1}
+#beast19 .pack30 .list30{grid-template-columns:repeat(4,1fr);grid-auto-rows:117px;top:47px;left:12px;width:380px;height:355px;scrollbar-width:thin}
+#beast19 .list30 button.pet30{width:100%;height:114px;position:relative;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:24px;padding:6px 0 4px;background:transparent;box-shadow:none;border:1px solid transparent;border-radius:6px}
+#beast19 .list30 .pet30[aria-pressed=true]{background:linear-gradient(#124452a3,#1d5e5c99);border-color:#94d35d;box-shadow:inset 0 0 8px #4abd573f}
+#beast19 .list30 .pet30:hover{background-color:#17688255}
+#beast19 .pack30 .pet30 .name30{max-width:91px;overflow:hidden;text-overflow:ellipsis}
+#beast19 .miniSkills30{display:flex;justify-content:center;align-items:center;gap:2px;height:22px}
+#beast19 .miniSkills30 .sigil30{position:relative;width:21px;height:21px;flex:none}
+#beast19 .miniSkills30 img.skillArt23,#beast19 .miniSkills30 .pending25{display:block;width:21px;height:21px;object-fit:contain;padding:0;margin:0;border:0;border-radius:50%;background:#031a25;box-shadow:0 0 0 1px #2e5d64}
+#beast19 .miniSkills30 .pending25{font:10px/21px 'Microsoft YaHei',sans-serif;text-align:center;color:#ffe4a7;background:#10394b}
+#beast19 .miniSkills30 .emptySkills30{color:#86b1bc;font:12px/21px 'Microsoft YaHei',sans-serif}
+#beast19 .miniSkills30 i{position:absolute;bottom:-3px;right:-1px;font:bold 12px/12px sans-serif;color:#fff686;text-shadow:1px 1px #021014,-1px -1px #021014,1px -1px #021014,-1px 1px #021014}
+#beast19 .chosen30{align-self:center;position:absolute;font:14px/24px sans-serif;color:#ffdc86}
+#beast19 .pack30 .foot30{bottom:23px}
+#beast19 .pack30 .foot30 button{width:78px;height:31px;font-size:14px}
+#beast19 .pack30 .filters30{left:15px;width:372px;top:13px;gap:3px}
+#beast19 .pack30 .filters30 select{width:83px;height:26px;font-size:12px}
+#beast19 .slim30{width:188px}
+#beast19 .slim30 .info30{display:block}
+#beast19 .slim30 .info30 canvas{margin:0 auto;width:96px;height:88px}
+#beast19 .slim30 .bond30{display:none}
+#beast19 .slim30 .band30:last-of-type{display:none}
+#beast19 .hover30{max-height:98%;overflow:hidden;z-index:30}
+#beast19 .mask20.resultMask30{box-shadow:none}
+#beast19[data-training="1"]:has(.resultMask30)::backdrop{background:#0009}
+#beast19 .sides30{display:none}
+#beast19[data-training="1"] .tip:not(:empty){top:90%;width:max-content;max-width:96%;font-size:14px;z-index:16}
+#beast19 .mats30 button{position:relative}
+#beast19 .left30 .xp30{top:188px;line-height:14px}
+#beast19 .result30 .timer30{font-size:13px;color:#ff7960}
+#beast19 .result30:has(.swap30):not(.solo30) .timer30{bottom:120px}
+#beast19 .result30 .line30{gap:6px}
+#beast19 .result30 .reports30{bottom:14px}
+#beast19 .result30 .foot30 .sprite30{flex:none}
+#beast19 .query30{width:263px;height:181px;padding:26px 16px 0;font-size:14px}
+#beast19 .query30>div:first-child{height:96px;line-height:19px;padding:8px}
+#beast19 .query30 .foot30 button{font-size:14px;width:76px;height:32px}
+#beast19 .query30 .foot30{bottom:12px}
+#beast19[data-training="1"] :is(.board30,.pack30,.query30,.result30) button:focus-visible{outline:2px solid #ffdd6b;outline-offset:1px}
+#beast19[data-training="1"] :is(.board30,.pack30,.query30,.result30) img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+#beast19[data-training="1"] .pack30,#beast19 .board30{-webkit-touch-callout:none;user-select:none}
+#beast19[data-training="1"] .board30 button.sprite30:after,#beast19[data-training="1"] :is(.only30,.both30):after{content:"";position:absolute;inset:-6px -4px}
+#beast19[data-training="1"] :is(.only30,.both30):after{inset:-7px -4px}
+#beast19[data-training="1"][data-shape="wide"]{width:720px;height:480px;background:#012534;border:2px solid #166578;border-radius:12px;box-shadow:0 1px 10px #000a}
+#beast19[data-training="1"][data-shape="wide"] .layout.full20{top:40px;left:14px}
+#beast19[data-training="1"][data-shape="wide"] .top{top:-2px;left:auto;right:3px}
+#beast19[data-training="1"][data-shape="wide"] .tabs{left:120px;top:5px;width:476px;height:32px}
+#beast19[data-training="1"][data-shape="wide"] .tabs button{height:32px}
+#beast19[data-training="1"][data-shape="wide"] .hover30.slim30{width:148px}
+#beast19[data-training="1"][data-shape="wide"] .pack30{height:468px;background-size:100% 100%}
+#beast19[data-training="1"][data-shape="wide"] .pack30 .foot30{bottom:16px}
+#beast19[data-training="1"]:is([data-shape="wide"],[data-shape="phone"]):after,#beast19[data-training="1"]:is([data-shape="wide"],[data-shape="phone"]):before{display:none}
+#beast19[data-training="1"]:is([data-shape="wide"],[data-shape="phone"]) .top button.close19{background:radial-gradient(circle,#79bb36 0,#407c0e 49%,#243b14 53%,transparent 57%)}
+#beast19[data-training="1"][data-shape="phone"]{width:408px;height:604px;border:2px solid #197d8e;border-radius:14px;background:linear-gradient(#0a4257,#022133);box-shadow:0 5px 22px #001321cc}
+#beast19[data-training="1"][data-shape="phone"] .top{top:1px;left:12px;right:4px;width:auto;justify-content:space-between}
+#beast19[data-training="1"][data-shape="phone"] .top>span{display:block;background:none;font-size:14px;max-width:330px;color:#ffe29a}
+#beast19[data-training="1"][data-shape="phone"] .tabs{left:7px;top:45px;width:390px;height:36px;gap:2px}
+#beast19[data-training="1"][data-shape="phone"] .tabs button{height:36px;background-size:100% 27px}
+#beast19[data-training="1"][data-shape="phone"] .layout.full20{top:88px;left:0;width:404px;height:504px;background:transparent}
+#beast19[data-training="1"][data-shape="phone"] .sides30{display:flex;justify-content:center;gap:10px;margin-bottom:9px}
+#beast19[data-training="1"][data-shape="phone"] .sides30 button{width:158px;font-size:15px;min-height:38px;border-color:#2f8192}
+#beast19[data-training="1"][data-shape="phone"] .sides30 [aria-pressed=true]{background:linear-gradient(#79af28,#476e0c);border-color:#afdd47;box-shadow:none;color:white}
+#beast19[data-training="1"][data-shape="phone"] .board30{width:326px;height:430px;margin:auto;background-position:left top;zoom:1.05}
+#beast19[data-training="1"][data-shape="phone"] .board30[data-side="evolve"]{width:353px;background-position:right top}
+#beast19[data-training="1"][data-shape="phone"] .board30[data-side="feed"] .right30,#beast19[data-training="1"][data-shape="phone"] .board30[data-side="evolve"] .left30{display:none}
+#beast19[data-training="1"][data-shape="phone"] .result30{zoom:.88}
+#beast19[data-training="1"][data-shape="phone"] .hover30{width:295px}
+#beast19[data-training="1"][data-shape="phone"] .tip:not(:empty){top:94%}
+#beast19[data-training="1"][data-shape="phone"] .mask20 .box20{max-width:98%}
+
+#beast19 .query30{width:296px;height:194px;padding:20px 14px 0}
+#beast19 .query30>div:first-child{height:111px;padding:9px}
+#beast19 .cost30{margin-top:6px;color:#fdd389;font-size:13px}
+#beast19 .soloTitle30{position:absolute;left:20px;right:20px;top:17px;text-align:center;color:#ffdb86;font-weight:bold;font-size:16px}
+#beast19 .gains30{position:absolute;inset:60px 34px auto;height:133px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
+#beast19 .gains30 .gain30{display:grid;align-items:center;gap:12px;grid-template-columns:30px 130px 115px}
+#beast19 .gains30 .gain30 b{color:#afe967}
+#beast19 .swapped30{display:flex;align-items:center;gap:4px;font-size:13px}
+#beast19 .result30:has(.swap30):not(.solo30) .timer30{bottom:124px}
+#beast19 .result30:has(.swap30):not(.solo30) .foot30{bottom:89px}
+#beast19 .groups30 .orb30 .pending25,#beast19 .reports30 .orb30 .pending25{font-size:9px}
+#beast19 .list30 .pet30 .sigil30:has(.pending25){width:24px}
+#beast19 .list30 .pet30 .sigil30 .pending25{width:24px;border-radius:6px;letter-spacing:-.5px;font-family:"Arial Narrow",Arial,sans-serif}
+#beast19 .list30 .pet30 .miniSkills30:has(:nth-child(4)) .sigil30 .pending25,#beast19 .list30 .pet30 .miniSkills30:has(:nth-child(4)) .sigil30{width:21px}
+#beast19 .list30 .pet30 .miniSkills30:has(:nth-child(4)){gap:1px}
+#beast19 .pack30 .filters30 select{touch-action:manipulation}
+#beast19 .left30 .nextLv30{color:#bcf78b}
+#beast19 .possible30 .lock30{top:145px}
+#beast19 .pack30 .list30{overscroll-behavior:contain}
+#beast19 .result30 .foot30 .sprite30:after{content:"";position:absolute;inset:-5px -4px}
+#beast19 .result30 .foot30 .sprite30{position:relative}
+
+
+#beast19 .badge30 .serial44{position:absolute;left:-4px;bottom:-4px;padding:0 3px;border:1px solid #5594a7;border-radius:4px;background:#062535ed;color:#dcfbff;font:bold 11px/14px Arial,sans-serif;white-space:nowrap}
+#beast19 .pet30[data-busy=true] .badge30[data-duty]:before{content:attr(data-duty);background:#90351c;color:#fff3b2;border-radius:4px;text-align:center;font:bold 12px/16px "Microsoft YaHei",sans-serif}
+/* Preserve the complete skill label when a picture has not been matched yet. */
+#beast19 .skillLine23 .pending25[data-skill-id]{display:none}
+#beast19 :is(.miniSkills30,.icons30,.orb30,.babySkills23,.tag27,.dots28) .pending25[data-skill-id]{
+ display:inline-grid;place-content:center;box-sizing:border-box;min-width:0;min-height:0;
+ white-space:normal;overflow-wrap:anywhere;text-align:center;word-break:break-all;line-height:1.04;
+ font-size:10px;background:#07394b;border-radius:5px;color:#ffe4a7;letter-spacing:0;padding:0
+}
+#beast19 :is(.miniSkills30,.icons30,.orb30,.babySkills23,.tag27,.dots28) .pending25[data-length="4"],
+#beast19 :is(.miniSkills30,.icons30,.orb30,.babySkills23,.tag27,.dots28) .pending25[data-length="3"]{
+ font-size:9px;line-height:1.04;text-wrap:balance
+}
+#beast19 .babySkills23 .pending25[data-skill-id]{width:26px;height:26px;flex:none}
