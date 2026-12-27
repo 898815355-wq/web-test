@@ -1,0 +1,366 @@
+{
+  "Ply_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Player/Ply_Bg.gsa",
+    "frame": 0,
+    "width": 223,
+    "height": 78,
+    "usage": "玩家状态框"
+  },
+  "Ply_Hp_Bar.png": {
+    "source": "res/UiRes/Version04/Main/Player/Ply_Hp_Bar.gsa",
+    "frame": 0,
+    "width": 122,
+    "height": 25,
+    "usage": "生命值红色填充"
+  },
+  "Ply_Mp_Bar.png": {
+    "source": "res/UiRes/Version04/Main/Player/Ply_Mp_Bar.gsa",
+    "frame": 0,
+    "width": 100,
+    "height": 10,
+    "usage": "体力值蓝色填充"
+  },
+  "Ply_Hp_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Player/Ply_Hp_Bg.gsa",
+    "frame": 0,
+    "width": 122,
+    "height": 25,
+    "usage": "生命槽背景"
+  },
+  "Ply_Bar_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Player/Ply_Bar_Bg.gsa",
+    "frame": 0,
+    "width": 100,
+    "height": 10,
+    "usage": "体力槽背景"
+  },
+  "AttachPly_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Player/AttachPly_Bg.gsa",
+    "frame": 0,
+    "width": 248,
+    "height": 66,
+    "usage": "目标状态框"
+  },
+  "Hotkey1_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Hotkey1_Bg.gsa",
+    "frame": 0,
+    "width": 296,
+    "height": 40,
+    "usage": "快捷栏"
+  },
+  "Hotkey2_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Hotkey2_Bg.gsa",
+    "frame": 0,
+    "width": 296,
+    "height": 36,
+    "usage": "快捷栏无编号"
+  },
+  "Hotkey_Bag_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Hotkey_Bag_Bg.gsa",
+    "frame": 0,
+    "width": 393,
+    "height": 63,
+    "usage": "物品快捷栏"
+  },
+  "ditiao_Bg.png": {
+    "source": "res/UiRes/Version04/Main/ditiao_Bg.gsa",
+    "frame": 0,
+    "width": 800,
+    "height": 55,
+    "usage": "底栏"
+  },
+  "ExpBar_Bg.png": {
+    "source": "res/UiRes/Version04/Main/ExpBar_Bg.gsa",
+    "frame": 0,
+    "width": 694,
+    "height": 9,
+    "usage": "经验槽背景"
+  },
+  "Exp_Right_Bar.png": {
+    "source": "res/UiRes/Version04/Main/Exp_Right_Bar.gsa",
+    "frame": 0,
+    "width": 632,
+    "height": 5,
+    "usage": "经验条金色填充"
+  },
+  "Exp_Right_Bar_Blue.png": {
+    "source": "res/UiRes/Version04/Main/Exp_Right_Bar_Blue.gsa",
+    "frame": 0,
+    "width": 632,
+    "height": 5,
+    "usage": "经验条蓝色填充"
+  },
+  "status.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/status.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "状态按钮"
+  },
+  "item.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/item.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "物品按钮"
+  },
+  "skill.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/skill.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "技能按钮"
+  },
+  "ghost.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/ghost.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "元神按钮"
+  },
+  "beastbtn.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/beastbtn.gsa",
+    "frame": 0,
+    "width": 44,
+    "height": 28,
+    "usage": "灵兽按钮"
+  },
+  "target.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/target.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "任务按钮"
+  },
+  "system.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/system.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "系统按钮"
+  },
+  "compose.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/compose.gsa",
+    "frame": 0,
+    "width": 45,
+    "height": 30,
+    "usage": "合成按钮"
+  },
+  "left_btn.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/left_btn.gsa",
+    "frame": 0,
+    "width": 21,
+    "height": 16,
+    "usage": "向左按钮"
+  },
+  "right_btn.png": {
+    "source": "res/UiRes/Version04/Main/NewControl/right_btn.gsa",
+    "frame": 0,
+    "width": 21,
+    "height": 16,
+    "usage": "向右按钮"
+  },
+  "3_Equip.png": {
+    "source": "res/UiRes/Version04/Item/3_Equip.gsa",
+    "frame": 0,
+    "width": 43,
+    "height": 27,
+    "usage": "装备页签"
+  },
+  "3_Cost.png": {
+    "source": "res/UiRes/Version04/Item/3_Cost.gsa",
+    "frame": 0,
+    "width": 43,
+    "height": 27,
+    "usage": "消耗页签"
+  },
+  "Item_Bg.png": {
+    "source": "res/UiRes/Version04/Item/Item_Bg.gsa",
+    "frame": 0,
+    "width": 576,
+    "height": 514,
+    "usage": "背包底图"
+  },
+  "Player1_Bg.png": {
+    "source": "res/UiRes/Version04/Status/Player1_Bg.gsa",
+    "frame": 0,
+    "width": 344,
+    "height": 425,
+    "usage": "角色面板一"
+  },
+  "Player2_Bg.png": {
+    "source": "res/UiRes/Version04/Status/Player2_Bg.gsa",
+    "frame": 0,
+    "width": 344,
+    "height": 334,
+    "usage": "角色面板二"
+  },
+  "Player_Bg.png": {
+    "source": "res/UiRes/Version04/Status/Player_Bg.gsa",
+    "frame": 0,
+    "width": 364,
+    "height": 88,
+    "usage": "角色信息栏"
+  },
+  "Skill_Bg.png": {
+    "source": "res/UiRes/Version04/Skill/Skill_Bg.gsa",
+    "frame": 0,
+    "width": 486,
+    "height": 411,
+    "usage": "技能面板"
+  },
+  "New_Skill_Bg.png": {
+    "source": "res/UiRes/Version04/Skill/New_Skill_Bg.gsa",
+    "frame": 0,
+    "width": 778,
+    "height": 443,
+    "usage": "新版技能面板"
+  },
+  "Close_Btn.png": {
+    "source": "res/UiRes/Version04/Status/Close_Btn.gsa",
+    "frame": 0,
+    "width": 15,
+    "height": 15,
+    "usage": "状态窗口关闭按钮"
+  },
+  "Help_Btn.png": {
+    "source": "res/UiRes/Version04/Common/Help_Btn.gsa",
+    "frame": 0,
+    "width": 23,
+    "height": 22,
+    "usage": "通用帮助按钮"
+  },
+  "Money_Icon.png": {
+    "source": "res/UiRes/Version04/Common/Money_Icon.gsa",
+    "frame": 0,
+    "width": 15,
+    "height": 17,
+    "usage": "货币图标"
+  },
+  "Icon_Bg.png": {
+    "source": "res/UiRes/Version04/Common/Icon_Bg.gsa",
+    "frame": 0,
+    "width": 31,
+    "height": 31,
+    "usage": "图标边框"
+  },
+  "3_Other.png": {
+    "source": "res/UiRes/Version04/Item/3_Other.gsa",
+    "frame": 0,
+    "width": 43,
+    "height": 27,
+    "usage": "其他页签"
+  },
+  "Target_Bg.png": {
+    "source": "res/UiRes/Version04/Main/Target/Target_Bg.gsa",
+    "frame": 0,
+    "width": 173,
+    "height": 54,
+    "usage": "目标生命框底图"
+  },
+  "Target_Hp_Bar.png": {
+    "source": "res/UiRes/Version04/Main/Target/Target_Hp_Bar.gsa",
+    "frame": 0,
+    "width": 92,
+    "height": 9,
+    "usage": "目标生命条绿色填充"
+  },
+  "Target_Head_Icon.png": {
+    "source": "res/UiRes/Version04/Main/Target/Target_Head_Icon.gsa",
+    "frame": 0,
+    "width": 65,
+    "height": 40,
+    "usage": "目标生命标签"
+  },
+  "LV.png": {
+    "source": "res/UiRes/Version04/Main/Target/LV.gsa",
+    "frame": 0,
+    "width": 17,
+    "height": 11,
+    "usage": "目标等级标签"
+  },
+  "Male_Head_Max_0001.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0001.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 1"
+  },
+  "Male_Head_Max_0002.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0002.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 2"
+  },
+  "Male_Head_Max_0003.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0003.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 3"
+  },
+  "Male_Head_Max_0004.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0004.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 4"
+  },
+  "Male_Head_Max_0005.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0005.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 5"
+  },
+  "Male_Head_Max_0006.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Male_Head_Max_0006.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "男角色头像 6"
+  },
+  "Female_Head_Max_0001.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0001.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 1"
+  },
+  "Female_Head_Max_0002.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0002.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 2"
+  },
+  "Female_Head_Max_0003.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0003.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 3"
+  },
+  "Female_Head_Max_0004.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0004.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 4"
+  },
+  "Female_Head_Max_0005.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0005.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 5"
+  },
+  "Female_Head_Max_0006.png": {
+    "source": "res/UiRes/Version04/Main/Player/Head/Female_Head_Max_0006.gsa",
+    "frame": 0,
+    "width": 70,
+    "height": 57,
+    "usage": "女角色头像 6"
+  }
+}

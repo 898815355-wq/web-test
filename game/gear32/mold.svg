@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g" x2=".23" y2="1"><stop stop-color="#fffed1"/><stop offset=".2" stop-color="#fbd475"/><stop offset=".43" stop-color="#bd6316"/><stop offset=".58" stop-color="#ffe481"/><stop offset=".79" stop-color="#ec9731"/><stop offset="1" stop-color="#8e3811"/></linearGradient>
+<linearGradient id="m" x2=".8" y2="1"><stop stop-color="#f5feff"/><stop offset=".28" stop-color="#acdbff"/><stop offset=".57" stop-color="#5a6eb0"/><stop offset=".69" stop-color="#98d6f8"/><stop offset="1" stop-color="#304068"/></linearGradient>
+<linearGradient id="b" x2=".32" y2="1"><stop stop-color="#91e1ff"/><stop offset=".31" stop-color="#367abe"/><stop offset=".66" stop-color="#363384"/><stop offset="1" stop-color="#181637"/></linearGradient>
+<radialGradient id="j" cx=".32" cy=".25" r=".77"><stop stop-color="white"/><stop offset=".24" stop-color="#72fff9"/><stop offset=".58" stop-color="#03c6d4"/><stop offset="1" stop-color="#00508a"/></radialGradient>
+</defs>
+<g fill="url(#g)" stroke="#17132c" stroke-width="2.1">
+<path d="M3 32 37 14 60 23 62 39 25 59 2 46Z" fill="url(#b)" stroke="#15132d" stroke-width="2.5"/>
+<path d="M2 31 37 12 61 23 24 44Z" fill="url(#m)" stroke="#15132d" stroke-width="2.3"/>
+<path d="M24 44 61 23 62 38 25 59Z" fill="url(#g)" stroke="#15132d" stroke-width="2.1"/>
+<path d="M27 46 58 29 59 36 28 53Z" fill="url(#b)" stroke="#15132d" stroke-width="1.2"/>
+<path d="M5 37 20 45 20 51 5 44Z" fill="url(#g)" stroke="#15132d" stroke-width="1.4"/>
+<path d="M11 30 37 16 52 23 24 38Z" fill="#2d1b3e" stroke="#15132d" stroke-width="1.6"/>
+<path d="M16 28 34 8 46 13 50 24 24 36Z" fill="url(#g)" stroke="#15132d" stroke-width="2.2"/>
+<path d="M16 28 22 16 34 8 46 13 41 20 25 31Z" fill="url(#g)" stroke="#15132d" stroke-width="1.6"/>
+<path d="M20 26 24 18 34 11" fill="none" stroke="#fffedc" stroke-width="2"/>
+<path d="M12 34 24 40 56 23" fill="none" stroke="#f7ffff" stroke-width="1.5"/>
+<circle cx="40" cy="42" r="3.7" fill="url(#j)" stroke="#3b2342" stroke-width="1.6"/>
+<path transform="translate(28 14) scale(1)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/><path transform="translate(54 27) scale(0.72)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/>
+</g></svg>

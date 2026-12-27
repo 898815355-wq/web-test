@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灵兽技能核对表</title>
+<style>
+:root{color-scheme:dark;--gold:#ffe3a3;--teal:#82e1d3;--muted:#a3bebf;--line:#23494e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center 0,#124247,transparent 530px),#06181e;color:#eff7f2;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:990px;margin:auto;padding:0 18px 64px}
+header,.spread,li,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:28px 0 16px}
+h1{font:700 clamp(22px,4vw,30px)/1.4 "Songti SC",SimSun,serif;margin:0;letter-spacing:.06em;color:var(--gold)}
+a,button{color:var(--teal);text-decoration:none}
+a,button,input,select{font:inherit;cursor:pointer}
+a{padding:8px 0;font-size:14px}
+p,ul{padding:0;margin:0}
+#total{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0;background:#0a2c32;border:1px solid #6c6548;border-radius:12px;text-align:center;color:#c4d5d3;font-size:13px}
+#total>div+div{border-left:1px solid #365255}
+b{font-variant-numeric:tabular-nums}
+#total b{display:block;font-size:23px;color:var(--gold);line-height:1.3}
+#total .match b,.verified{color:var(--teal)}
+#guide,#summary,small,footer{font-size:13px;color:var(--muted)}
+#guide{padding:12px 2px 6px}
+form{position:sticky;top:0;background:#061b21f7;z-index:1;margin:6px -4px 0;padding:10px 4px;border-bottom:1px solid var(--line)}
+.filters{display:grid;grid-template-columns:1fr 132px 132px;gap:8px}
+input,select,button{border:1px solid #346268;border-radius:8px;background:#0d3036;padding:0 11px;color:inherit;height:42px;min-width:0}
+input{font-size:16px;cursor:text;width:100%}
+input::placeholder{color:#a1bdbf}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{background:none;min-height:36px;height:auto;color:var(--teal);font-size:14px}
+.spread{padding-top:6px}
+button[type=reset]{border:0;padding:0 4px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+li{gap:13px;padding:15px;background:linear-gradient(112deg,#11383c,#09232b);border:1px solid var(--line);border-radius:12px;align-items:flex-start}
+.icon{display:grid;place-items:center;flex:0 0 50px;aspect-ratio:1;border-radius:50%;background:#041c23;border:1px dashed #476369;color:#9bb2b6;font-size:13px;margin-top:2px}
+img{display:block;border-radius:50%;box-shadow:0 0 0 1px #997d48}
+.info{flex:1;min-width:0}
+h2{font-size:17px;color:var(--gold);line-height:1.3;margin:0}
+.status{font-size:12px;color:var(--muted);white-space:nowrap}
+.group{color:#b2d6eb}
+.verified{color:var(--teal)}
+small{display:block;margin-top:3px}
+.info p{margin-top:7px;color:#d1e1df;font-size:14px}
+mark{background:transparent;color:var(--gold);font-weight:bold}
+#empty{text-align:center;padding:44px 16px;color:#d9e3dc}
+#empty button{margin:16px 6px 0}
+footer{margin-top:25px;border-top:1px solid var(--line);padding-top:10px}
+[hidden]{display:none!important}
+@media(max-width:680px){
+ main{padding:0 12px 50px}
+ header{padding:16px 2px 10px}
+ .filters{grid-template-columns:1fr 1fr}
+ input{grid-column:1/-1}
+ ul{grid-template-columns:1fr;gap:8px;margin-top:8px}
+ li{padding:12px;gap:12px}
+ #total{font-size:12px;padding:10px 0}
+ #total b{font-size:21px}
+ form{padding:8px 4px 2px}
+ .spread{padding:0 2px}
+}
+@media(max-height:540px){form{position:static}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><h1>灵兽技能核对表</h1><a href="./">返回游戏 ›</a></header>
+<section id="total" aria-label="全图鉴统计" hidden></section>
+<p id="guide"></p>
+<form id="filters" role="search" hidden>
+<div class="filters">
+<input id="q" type="search" aria-label="搜索灵兽、技能或编号" placeholder="搜索灵兽、技能或编号" autocomplete="off">
+<select id="tier" aria-label="灵兽品质">
+<option value="">全部品质</option>
+<option value="5">天品</option><option value="4">地品</option><option value="3">玄品</option><option value="2">妙品</option><option value="1">凡品</option>
+</select>
+<select id="status" aria-label="图标核对状态">
+<option value="">全部状态</option><option value="art">已配图</option><option>逐项比对</option><option>组合比对</option><option>待配图</option>
+</select>
+</div>
+<div class="spread"><p id="summary" role="status">正在读取图鉴…</p><button type="reset">清除筛选</button></div>
+</form>
+<ul id="list" aria-label="技能与对应灵兽"></ul>
+<div id="empty"><p id="message">正在读取图鉴…</p><button type="button" id="again" hidden>重新加载</button></div>
+<footer><span>同一技能跨灵兽只计一次</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script src="beast19.js?v=53"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const total=byId('total'),filters=byId('filters'),q=byId('q'),tier=byId('tier'),statusFilter=byId('status');
+const list=byId('list'),empty=byId('empty'),message=byId('message'),again=byId('again');
+function make(host,tag,value,cls){
+ const node=document.createElement(tag);
+ if(value!=null)node.textContent=value;
+ if(cls)node.className=cls;
+ host.append(node);
+ return node;
+}
+function display(data,catalog){
+ const groups=new Map(data.beastskillgroup.map(g=>[String(g[0]),g.slice(2,2+Number(g[1])*2).filter((v,i)=>i%2===0).map(String)]));
+ const pets=data.beastdata.map(row=>({name:row[1],tier:String(row[11]),ids:groups.get(String(row[15]))})).sort((a,b)=>b.tier-a.tier);
+ const entries=new Map();
+ for(const pet of pets){
+  for(const id of pet.ids){
+   if(!entries.has(id)){
+    const [name,art,status]=catalog[id];
+    entries.set(id,{id,name,art,status:art?status:'待配图',pets:[]});
+   }
+   entries.get(id).pets.push(pet);
+  }
+ }
+ const skills=Array.from(entries.values());
+ if(!skills.length||skills.length!==Object.keys(catalog).length)throw Error('技能目录与图鉴不一致');
+ const bare=pets.filter(p=>p.tier==='1'&&!p.ids.length);
+ function count(label,num,cls){
+  const stat=make(total,'div',null,cls);
+  make(stat,'b',num);make(stat,'span',label);
+ }
+ count('基础技能',skills.length);
+ count('逐项比对',skills.filter(s=>s.status==='逐项比对').length,'match');
+ count('组合比对',skills.filter(s=>s.status==='组合比对').length);
+ count('待配图',skills.filter(s=>!s.art).length);
+ byId('guide').textContent='共 '+pets.length+' 种灵兽，其中 '+bare.length+' 种凡品没有技能。逐项比对包括实机图鉴逐格核对和玩家明确指出的配对修正。组合比对仅确认同组图标，单项对应仍待核实。';
+ total.hidden=filters.hidden=false;
+ const params=new URLSearchParams(location.search);
+ q.value=params.get('q')||'';
+ for(const select of [tier,statusFilter]){
+  const wanted=params.get(select.id);
+  if(wanted&&Array.from(select.options).some(o=>o.value===wanted))select.value=wanted;
+ }
+ function draw(){
+  const term=q.value.trim(),level=tier.value,state=statusFilter.value;
+  list.replaceChildren();
+  const visiblePets=pets.filter(p=>!level||p.tier===level);
+  const matches=visiblePets.filter(p=>p.name.includes(term));
+  const found=[];
+  for(const s of skills){
+   if(state==='art'?!s.art:state&&s.status!==state)continue;
+   const owners=s.pets.filter(p=>!level||level===p.tier);
+   if(!owners.length)continue;
+   const hit=term&&owners.find(p=>p.name===term);
+   if(term&&!hit&&!s.name.includes(term)&&term!==s.id&&term!==String(s.art||'')&&!owners.some(p=>p.name.includes(term)))continue;
+   found.push({s,owners,order:hit?hit.ids.indexOf(s.id):-1});
+  }
+  const exact=matches.find(p=>p.name===term);
+  if(exact)found.sort((a,b)=>(a.order<0?Infinity:a.order)-(b.order<0?Infinity:b.order));
+  const fragment=document.createDocumentFragment();
+  for(const {s,owners} of found){
+   const card=make(fragment,'li');
+   const slot=make(card,'div',s.art?'':'待核','icon');
+   const info=make(card,'div',null,'info'),head=make(info,'div',null,'heading');
+   make(head,'h2',s.name);
+   const flag=make(head,'span',s.status,'status '+(s.status==='逐项比对'?'verified':s.art?'group':''));
+   make(info,'small','技能 '+s.id+(s.art?'　图标 '+s.art:''));
+   if(s.art){
+    const img=make(slot,'img');
+    img.width=img.height=50;img.alt=s.name;
+    img.onerror=()=>{slot.textContent='未加载';flag.textContent='图标加载失败'};
+    img.src='beast19/skills/'+s.art+'.png';
+   }
+   const row=make(info,'p');
+   owners.forEach(({name},i)=>{
+    if(i)row.append('、');
+    if(term&&name.includes(term))make(row,'mark',name);else row.append(name);
+   });
+  }
+  list.append(fragment);
+  byId('summary').textContent='显示 '+found.length+' 个技能 · 已配图 '+found.filter(({s})=>s.art).length+' 个';
+  empty.hidden=found.length>0;
+  if(!found.length){
+   const noSkills=matches.length&&matches.every(p=>!p.ids.length);
+   message.textContent=noSkills?(exact?exact.name+'为凡品，没有技能。':'凡品灵兽没有技能。'):'没有符合条件的技能。请更换关键词或清除筛选。';
+   again.textContent='查看全部技能';again.hidden=false;
+   again.onclick=()=>filters.reset();
+  }
+ }
+ function refresh(){
+  const next=new URL(location.href);
+  for(const field of [q,tier,statusFilter]){
+   if(field.value.trim())next.searchParams.set(field.id,field.value.trim());
+   else next.searchParams.delete(field.id);
+  }
+  draw();
+  if(window.scrollY>filters.offsetTop)window.scrollTo(0,filters.offsetTop);
+  history.replaceState(null,'',next);
+ }
+ filters.addEventListener('submit',e=>{e.preventDefault();q.blur()});
+ filters.addEventListener('reset',e=>{e.preventDefault();q.value=tier.value=statusFilter.value='';refresh()});
+ q.addEventListener('input',refresh);
+ tier.addEventListener('change',refresh);
+ statusFilter.addEventListener('change',refresh);
+ draw();
+}
+(async()=>{
+ try{
+  const response=await fetch('pkg/records.bin');
+  if(!response.ok||!window.BeastSkillAudit50)throw Error('技能数据未就绪');
+  const raw=new Uint8Array(await response.arrayBuffer());
+  const compressed=raw[0]===31&&raw[1]===139;
+  const body=compressed?new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')):raw;
+  display(await new Response(body).json(),window.BeastSkillAudit50);
+ }catch(err){
+  console.error(err);
+  message.textContent='图鉴加载失败，请刷新重试或使用新版浏览器。';
+  empty.hidden=again.hidden=false;
+  again.onclick=()=>location.reload();
+ }
+})();
+</script>
+</body>
+</html>

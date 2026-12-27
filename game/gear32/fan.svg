@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g" x2=".23" y2="1"><stop stop-color="#fffed1"/><stop offset=".2" stop-color="#fbd475"/><stop offset=".43" stop-color="#bd6316"/><stop offset=".58" stop-color="#ffe481"/><stop offset=".79" stop-color="#ec9731"/><stop offset="1" stop-color="#8e3811"/></linearGradient>
+<linearGradient id="m" x2=".8" y2="1"><stop stop-color="#f5feff"/><stop offset=".28" stop-color="#acdbff"/><stop offset=".57" stop-color="#5a6eb0"/><stop offset=".69" stop-color="#98d6f8"/><stop offset="1" stop-color="#304068"/></linearGradient>
+<linearGradient id="b" x2=".32" y2="1"><stop stop-color="#91e1ff"/><stop offset=".31" stop-color="#367abe"/><stop offset=".66" stop-color="#363384"/><stop offset="1" stop-color="#181637"/></linearGradient>
+<radialGradient id="j" cx=".32" cy=".25" r=".77"><stop stop-color="white"/><stop offset=".24" stop-color="#72fff9"/><stop offset=".58" stop-color="#03c6d4"/><stop offset="1" stop-color="#00508a"/></radialGradient>
+<linearGradient id="r" x2=".23" y2="1"><stop stop-color="#ffbc91"/><stop offset=".32" stop-color="#ee5150"/><stop offset="1" stop-color="#820738"/></linearGradient>
+</defs>
+<g fill="url(#g)" stroke="#17132c" stroke-width="2.1">
+<g transform="translate(2 2) scale(.94) rotate(12 32 32)">
+<path d="M31 53-2 30Q0 11 22 5T61 21L34 53Z" fill="url(#b)" stroke="#15132d" stroke-width="2.8"/>
+<path d="M2 31Q10 9 31 10T59 21L52 29Q32 11 9 36Z" fill="url(#m)" stroke="#15132d" stroke-width="1.5"/>
+<path d="M32 49 11 13M32 49 23 7M32 49 35 6M32 49 47 10M32 49 56 16" fill="none" stroke="#ffe98a" stroke-width="1.7"/>
+<path d="M-1 25 35 49 34 55-1 32ZM28 49 59 16 62 21 34 54Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M15 40Q21 27 32 29T46 34L33 49Z" fill="url(#g)" stroke="#15132d" stroke-width="1.7"/>
+<path d="M30 50Q20 50 19 58L27 56 33 51Z" fill="url(#r)" stroke="#15132d" stroke-width="1.8"/>
+<circle cx="32" cy="46" r="5.4" fill="url(#j)" stroke="#3b2342" stroke-width="1.6"/>
+<path d="M10 27Q18 16 26 16M37 14Q44 14 49 20" fill="none" stroke="#fffac6" stroke-width="1.4"/>
+</g><path transform="translate(16 17) scale(1)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/><path transform="translate(48 23) scale(0.6)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/>
+</g></svg>

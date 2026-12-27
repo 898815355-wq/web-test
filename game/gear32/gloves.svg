@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g" x2=".23" y2="1"><stop stop-color="#fffed1"/><stop offset=".2" stop-color="#fbd475"/><stop offset=".43" stop-color="#bd6316"/><stop offset=".58" stop-color="#ffe481"/><stop offset=".79" stop-color="#ec9731"/><stop offset="1" stop-color="#8e3811"/></linearGradient>
+<linearGradient id="m" x2=".8" y2="1"><stop stop-color="#f5feff"/><stop offset=".28" stop-color="#acdbff"/><stop offset=".57" stop-color="#5a6eb0"/><stop offset=".69" stop-color="#98d6f8"/><stop offset="1" stop-color="#304068"/></linearGradient>
+<linearGradient id="b" x2=".32" y2="1"><stop stop-color="#91e1ff"/><stop offset=".31" stop-color="#367abe"/><stop offset=".66" stop-color="#363384"/><stop offset="1" stop-color="#181637"/></linearGradient>
+<radialGradient id="j" cx=".32" cy=".25" r=".77"><stop stop-color="white"/><stop offset=".24" stop-color="#72fff9"/><stop offset=".58" stop-color="#03c6d4"/><stop offset="1" stop-color="#00508a"/></radialGradient>
+</defs>
+<g fill="url(#g)" stroke="#17132c" stroke-width="2.1">
+<g transform="rotate(28 32 32)">
+<path d="M18 8H46L44 29Q55 34 54 44L45 57 30 62 16 56 12 39 18 29Z" fill="url(#b)" stroke="#15132d" stroke-width="2.7"/>
+<path d="M14 6 32 10 50 6 46 17 32 22 18 17Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M18 16 32 20 46 16 45 31 33 37 19 31Z" fill="url(#m)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M18 19 32 15 46 19 41 22 32 30 23 22Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<circle cx="32" cy="21" r="4.5" fill="url(#j)" stroke="#3b2342" stroke-width="1.6"/>
+<path d="M16 29 32 34 46 29 48 39 33 43 16 38Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M15 39 44 41 44 53 33 60 17 55Z" fill="url(#m)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M23 41V56M31 43V59M38 43V55" fill="none" stroke="#151330" stroke-width="2.1"/>
+<path d="M49 33 54 42 47 53 37 49 42 39Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M17 43 36 45" fill="none" stroke="#f2ffff" stroke-width="2"/>
+</g><path transform="translate(18 10) scale(0.9)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/><path transform="translate(44 42) scale(0.6)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/>
+</g></svg>
