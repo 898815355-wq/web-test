@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g" x2=".23" y2="1"><stop stop-color="#fffed1"/><stop offset=".2" stop-color="#fbd475"/><stop offset=".43" stop-color="#bd6316"/><stop offset=".58" stop-color="#ffe481"/><stop offset=".79" stop-color="#ec9731"/><stop offset="1" stop-color="#8e3811"/></linearGradient>
+<linearGradient id="b" x2=".32" y2="1"><stop stop-color="#91e1ff"/><stop offset=".31" stop-color="#367abe"/><stop offset=".66" stop-color="#363384"/><stop offset="1" stop-color="#181637"/></linearGradient>
+<radialGradient id="j" cx=".32" cy=".25" r=".77"><stop stop-color="white"/><stop offset=".24" stop-color="#72fff9"/><stop offset=".58" stop-color="#03c6d4"/><stop offset="1" stop-color="#00508a"/></radialGradient>
+</defs>
+<g fill="url(#g)" stroke="#17132c" stroke-width="2.1">
+<g transform="rotate(33 32 32)">
+<path d="M32 10A23 25 0 1 0 32 60A23 25 0 1 0 32 10M32 22A14 16 0 1 1 32 54A14 16 0 1 1 32 22Z" fill="url(#g)" stroke="#15132d" stroke-width="2.6"/>
+<path d="M13 42Q18 56 30 57M46 43Q50 31 41 27" fill="none" stroke="#fffacb" stroke-width="2"/>
+<path d="M6 21 9 34 20 30 28 22 18 16Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M10 24 11 30 17 26 16 22Z" fill="url(#b)" stroke="#15132d" stroke-width="1.1"/>
+<g transform="translate(64) scale(-1 1)"><path d="M6 21 9 34 20 30 28 22 18 16Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M10 24 11 30 17 26 16 22Z" fill="url(#b)" stroke="#15132d" stroke-width="1.1"/>
+</g>
+<path d="M16 11 25 1H39L48 11 43 22 32 29 21 22Z" fill="url(#g)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M20 12 27 5H37L44 12 40 20 32 25 24 20Z" fill="url(#j)" stroke="#15132d" stroke-width="1.8"/>
+<path d="M21 12 29 13 32 22 36 13 43 12M29 13 27 6M36 13 37 6" fill="none" stroke="#d4fff8" stroke-width="1.1"/>
+</g><path transform="translate(33 10) scale(1.1)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/><path transform="translate(16 43) scale(0.75)" stroke="none" fill="#ffffdb" d="M0-6 1.5-1.2 6 0 1.4 1.2 0 6-1.4 1.2-6 0-1.4-1.2Z"/>
+</g></svg>
